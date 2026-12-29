@@ -76,4 +76,4 @@ npm run test:e2e                  # browser tests, against a production build
 
 ## Deployment
 - To build the frontend for production, run `yarn build` in the `client` directory.
-- To deploy, serve the contents of `client/dist` with your preferred static file server, and run the backend as above. 
+- Merging to `main` deploys `client/dist` to https://future-proof.earth through GitHub Pages (`.github/workflows/deploy.yml`). The backend is not deployed.
