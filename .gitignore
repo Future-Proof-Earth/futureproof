@@ -51,3 +51,6 @@ server/uploads/
 # Ignore package-lock and yarn lock if you want only one lockfile
 # package-lock.json
 yarn.lock 
+# Playwright output
+client/test-results/
+client/playwright-report/
