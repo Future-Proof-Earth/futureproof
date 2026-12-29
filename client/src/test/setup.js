@@ -9,5 +9,8 @@ vi.stubGlobal('matchMedia', query => ({
   addEventListener() {},
   removeEventListener() {},
 }))
+// Nor does it scroll.
+Element.prototype.scrollIntoView = () => {}
+vi.stubGlobal('scrollTo', () => {})
 
 afterEach(cleanup)

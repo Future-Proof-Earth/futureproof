@@ -1,0 +1,208 @@
+/* App.css loads after this file, so shared classes need the page class to win. */
+.decision-explorer .demo-header {
+    margin: 2rem 0;
+}
+
+.question-panel {
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 5rem;
+    padding: 2rem;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.path-above {
+    margin-bottom: 1rem;
+    list-style: none;
+}
+
+.path-above li {
+    padding-left: 0.9rem;
+    border-left: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.path-above button {
+    padding: 0.35rem 0;
+    border: 0;
+    background: none;
+    color: white;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.path-above button:hover {
+    text-decoration: underline;
+}
+
+.question-current {
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+    line-height: 1.25;
+}
+
+.question-current:focus {
+    outline: none;
+}
+
+.question-hint {
+    margin-bottom: 0.5rem;
+}
+
+.question-list {
+    display: grid;
+    gap: 0.6rem;
+    list-style: none;
+}
+
+.question {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    font: inherit;
+    font-size: 1.1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.question:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.question-opened {
+    flex: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.question-end p {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.question-count {
+    margin-top: 1.5rem;
+}
+
+.vote,
+.map-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.vote {
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.vote-button,
+.question-back {
+    padding: 0.6rem 1.4rem;
+    border: 1px solid white;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.vote-button {
+    background: white;
+    color: #5a2a7a;
+}
+
+.question-back {
+    background: transparent;
+    color: white;
+}
+
+.decision-explorer button:focus-visible,
+.decision-explorer a:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+.question-map {
+    display: block;
+    width: 100%;
+    margin: 1rem 0;
+    animation: map-appear 0.8s ease both;
+}
+
+@keyframes map-appear {
+    from { opacity: 0; }
+}
+
+.map-line {
+    stroke: rgba(255, 255, 255, 0.3);
+    stroke-width: 1;
+}
+
+.map-line[data-state="opened"] {
+    stroke: white;
+    stroke-width: 3;
+}
+
+.map-dot {
+    fill: #7a5fd6;
+    stroke: rgba(255, 255, 255, 0.6);
+    stroke-width: 1;
+}
+
+.map-top,
+.map-dot[data-state="opened"] {
+    fill: white;
+    stroke: white;
+}
+
+.map-list-title {
+    margin-bottom: 0.5rem;
+}
+
+.map-list {
+    padding-left: 1.2rem;
+}
+
+.map-ending {
+    margin-top: 1.5rem;
+    font-size: 1.25rem;
+    line-height: 1.5;
+}
+
+@media screen and (max-width: 768px) {
+    .decision-explorer .demo-header {
+        margin: 0 0 1rem;
+        padding: 0;
+    }
+
+    .question-panel {
+        padding: 1.25rem;
+    }
+
+    .question-current {
+        font-size: 1.45rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .question {
+        transition: none;
+    }
+
+    .question-map {
+        animation: none;
+    }
+}
