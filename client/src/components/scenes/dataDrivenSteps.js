@@ -1,8 +1,4 @@
-/**
- * What each step of the data-driven scene shows. Anything a step does not list is hidden.
- *
- * @typedef {'hidden'|'dimmed'|'normal'|'highlighted'|'gold'} ElementState
- */
+import { all, idsOf } from '../scroll/steps'
 
 const DATA_POINTS = ['dataResearch', 'dataBusiness', 'dataJournalist', 'dataCharity']
 
@@ -21,24 +17,22 @@ const NETWORK_LINKS = [
 ]
 
 const DIRECT_LINKS = DATA_POINTS.flatMap(data =>
-  ['voter', 'tv'].map(viewer => ({ id: `${viewer}-${data}`, from: viewer, to: data, direct: true })),
+  ['voter', 'tv'].map(viewer => ({ id: `${viewer}-${data}`, from: viewer, to: data, step: 'direct', axis: 'y' })),
 )
 
-export const LINKS = [...NETWORK_LINKS, ...DIRECT_LINKS]
+export const LINKS = [...NETWORK_LINKS.map(link => ({ ...link, step: 'network' })), ...DIRECT_LINKS]
 
 export const ELEMENTS = [
-  'frame', ...LINKS.map(link => link.id), ...DATA_POINTS,
+  'frame', ...idsOf(LINKS), ...DATA_POINTS,
   'voter', 'tv', 'tvB', 'politician', 'politicianB', 'leader', 'journalist', 'research', 'business', 'charity', 'crowd',
   'loop',
   'voterSees', 'claimA', 'claimB', 'claimC', 'claimD', 'tvClaim', 'tvSaving', 'tvLikely',
   'sayResearch', 'sayBusiness', 'sayPolitician', 'sayProposal', 'sayWorkings',
 ]
 
-const all = (ids, state) => Object.fromEntries(ids.map(id => [id, state]))
-
 const NETWORK = [
   'frame', 'politician', 'leader', 'journalist', 'research', 'business', 'charity',
-  ...DATA_POINTS, ...NETWORK_LINKS.map(link => link.id),
+  ...DATA_POINTS, ...idsOf(NETWORK_LINKS),
 ]
 const VIEW = ['voter', 'voterSees', 'tv']
 const dimmedNetwork = all([...VIEW, 'tvClaim', ...NETWORK], 'dimmed')
@@ -104,7 +98,7 @@ export const dataDrivenSteps = [
   {
     id: 'direct',
     caption: 'How can we see and trust the data which underpinned policy ideas, and use it to vote?',
-    elements: { ...all([...VIEW, 'tvLikely', ...DIRECT_LINKS.map(link => link.id)], 'normal'), ...all(DATA_POINTS, 'gold') },
+    elements: { ...all([...VIEW, 'tvLikely', ...idsOf(DIRECT_LINKS)], 'normal'), ...all(DATA_POINTS, 'gold') },
   },
   {
     id: 'method',
@@ -119,6 +113,3 @@ export const dataDrivenSteps = [
     elements: all(['politician', 'sayProposal', 'crowd', 'sayWorkings', 'loop'], 'normal'),
   },
 ]
-
-/** @returns {ElementState} */
-export const stateOf = (step, id) => step.elements[id] ?? 'hidden'

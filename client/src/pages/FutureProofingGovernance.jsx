@@ -1,5 +1,7 @@
 import ContentSection from '../components/ContentSection'
+import ContinuousScene from '../components/scenes/ContinuousScene'
 import DataDrivenScene from '../components/scenes/DataDrivenScene'
+import PoliciesScene from '../components/scenes/PoliciesScene'
 
 function FutureProofingGovernance() {
   return (
@@ -110,15 +112,13 @@ function FutureProofingGovernance() {
               offering flexibility and customization. Individuals could support a diverse array of policies from different sources, creating a bespoke set of priorities.</p>
           <p>This approach would enable a more nuanced and precise expression of voter preferences, potentially leading to greater satisfaction and representation in governance.</p>
           <p>By adopting a compositional model, is it possible to create a more flexible and accurate system that better reflects individual voter interests and values?</p>
-          <iframe 
-            src="https://docs.google.com/presentation/d/e/2PACX-1vSvb6B8JOo1-Q0a0IKnAGQJIA5jrv1v6R3iUJmyvKDEm6Hqm2JsUkvgPsFQgHHnPzS_zd-56yowAcx5/embed?start=false&loop=false&delayms=3000" 
-            frameBorder="0" 
-            width="100%" 
-            height="500px" 
-            allowFullScreen={true}
-            title="Policy-based voting presentation"
-          /><br />
+        </ContentSection>
+      </div>
 
+      <PoliciesScene />
+
+      <div className="main-container is-continued">
+        <ContentSection>
           <h2>2. Continuous Consultation</h2>
           <h3>Governance could be more adaptive</h3><br />
           <p>Two plus decades ago, before the advent of ubiquitous, fast, and global internet, software distribution relied on physical media. 
@@ -143,15 +143,13 @@ function FutureProofingGovernance() {
               This is enabled by advancements in technology. This raises the question: what if we applied the principles of Continuous Integration to politics? 
               How would continuous, incremental updates to governance look in practice? Could an adaptive system like this defend against long-term goal disruption 
               (such as during administration changes), while also reacting better to unexpected external events such as wars or pandemics?</p>
-          <iframe 
-            src="https://docs.google.com/presentation/d/e/2PACX-1vTjLgqo50rxPHCKXoip1nSP0Ni0stM2BY35PYCKq1X3ChWRMZ-NpA9QfYr0jI1q2EzxZFRDdfp25lce/embed?start=false&loop=false&delayms=3000" 
-            frameBorder="0" 
-            width="100%" 
-            height="500px" 
-            allowFullScreen={true}
-            title="Continuous consultation presentation"
-          /><br />
+        </ContentSection>
+      </div>
 
+      <ContinuousScene />
+
+      <div className="main-container is-continued">
+        <ContentSection>
           <h2>3. Data driven decisions</h2>
           <h3>Policy and law ideas could be tested and backed up with real evidence</h3><br />
           <p>Building on the principles of <a href="https://en.wikipedia.org/wiki/Agile_software_development" target="_blank">Agile</a>, I introduced the concept of Biomimetic Driven Development (BDD) during a presentation at a hackathon. 

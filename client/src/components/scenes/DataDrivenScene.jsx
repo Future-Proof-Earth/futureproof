@@ -1,44 +1,18 @@
-import ScrollScene from '../scroll/ScrollScene'
-import { linkPath } from '../scroll/geometry'
-import { Bubble, Crowd, DataPoint, Group, Item, Lines, Link, Person, Television } from '../scroll/shapes'
-import { useCompact } from '../scroll/useCompact'
+import Scene from '../scroll/Scene'
+import { figureBox } from '../scroll/geometry'
+import { bubbleProps } from '../scroll/layout'
+import { Bubble, Crowd, DataPoint, Frame, Group, Lines, Person, Television } from '../scroll/shapes'
 import { PORTRAIT, WIDE } from './dataDrivenLayout'
-import { ELEMENTS, LINKS, dataDrivenSteps, stateOf } from './dataDrivenSteps'
+import { ELEMENTS, LINKS, dataDrivenSteps } from './dataDrivenSteps'
 
 const PEOPLE = { voter: null, politician: 'Politician', politicianB: 'Politician', leader: 'Leader', journalist: 'Journalist' }
 const GROUPS = { research: 'Research group', business: 'Business', charity: 'Charity' }
 
-const positionOf = (layout, stepId, id) => layout.steps[stepId]?.[id] ?? layout.at[id]
-
-/** The space a link must stop short of, as [half width, height above, height below]. */
-function boxOf(layout, id, scale = 1) {
-  const label = id === 'voter' ? 0 : layout.size * 1.5
+function endOf(layout, id, scale) {
   const f = layout.figure * scale
-  if (id.startsWith('data')) return [40 * scale, 22 * scale, 22 * scale]
-  if (id === 'tv') return [38 * f, 30 * f, 30 * f]
-  if (id in GROUPS) return [54 * f, 48 * f, 34 * f + label]
-  return [27 * f, 48 * f, 34 * f + label]
-}
-
-// Links are only visible while their ends sit still, so each is drawn for the step it belongs to.
-function pathFor(layout, link) {
-  const end = id => {
-    const at = positionOf(layout, link.direct ? 'direct' : 'network', id)
-    return { ...at, box: boxOf(layout, id, at.s) }
-  }
-  const path = linkPath(end(link.from), end(link.to), link.direct ? 'y' : layout.linkAxes[link.id] ?? layout.linkAxis)
-  path.mid.x += layout.labelShift?.[link.id] ?? 0
-  return path
-}
-
-const withPaths = layout => ({ ...layout, paths: Object.fromEntries(LINKS.map(link => [link.id, pathFor(layout, link)])) })
-const LAYOUTS = { wide: withPaths(WIDE), portrait: withPaths(PORTRAIT) }
-
-// Labels stack one word per line, except where the layout only has room for a single row.
-function labelFor(layout, link, step) {
-  if (!link.label || step.hideLinkLabels || stateOf(step, link.id) !== 'normal') return undefined
-  const lines = layout.singleLine?.includes(link.id) ? [link.label] : link.label.split(' ')
-  return { lines, width: Math.max(...lines.map(line => line.length)) * layout.size * 0.6 + 10 }
+  if (id.startsWith('data')) return { box: [40 * scale, 22 * scale, 22 * scale] }
+  if (id === 'tv') return { box: [38 * f, 30 * f, 30 * f] }
+  return { box: figureBox({ scale: f, size: id === 'voter' ? 0 : layout.size, group: id in GROUPS }) }
 }
 
 function PolicyLoop({ loop, size }) {
@@ -70,47 +44,23 @@ function shapeFor(id, layout, stepId) {
   if (id.startsWith('data')) return <DataPoint size={size} />
   if (id === 'tv' || id === 'tvB') return <Television scale={figure} />
   if (id === 'crowd') return <Crowd {...layout.crowd} />
+  if (id === 'frame') return <Frame {...layout.frame} size={size} />
   if (id === 'loop') return <PolicyLoop loop={layout.loop} size={size} />
-
-  const { to, ...bubble } = layout.bubbles[id]
-  const at = positionOf(layout, stepId, id)
-  const speaker = positionOf(layout, stepId, to)
-  const scale = at.s ?? 1
-  return <Bubble {...bubble} size={size} tail={layout.tail} target={{ x: (speaker.x - at.x) / scale, y: (speaker.y - at.y) / scale }} />
+  return <Bubble {...bubbleProps(layout, stepId, id)} />
 }
 
-function Drawing({ step, layout }) {
-  const { frame, size, view } = layout
-  return (
-    <svg viewBox={`0 0 ${view.join(' ')}`} aria-hidden="true">
-      <defs>
-        <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-          <path className="arrow-head" d="M0 0L8 4L0 8Z" />
-        </marker>
-      </defs>
-      <g className="item" data-element="frame" data-state={stateOf(step, 'frame')}>
-        <rect className="frame" x={frame.x} y={frame.y} width={frame.width} height={frame.height} rx="12" />
-        <Lines {...frame.label} lines={["What you don't see"]} size={size} />
-      </g>
-      {LINKS.map(link => (
-        <Link key={link.id} id={link.id} state={stateOf(step, link.id)} path={layout.paths[link.id]} label={labelFor(layout, link, step)} size={size} />
-      ))}
-      {ELEMENTS.filter(id => id in layout.at).map(id => (
-        <Item key={id} id={id} state={stateOf(step, id)} at={positionOf(layout, step.id, id)}>
-          {shapeFor(id, layout, step.id)}
-        </Item>
-      ))}
-    </svg>
-  )
+const definition = {
+  id: 'data-driven',
+  label: 'Data-driven decisions, illustrated',
+  steps: dataDrivenSteps,
+  elements: ELEMENTS,
+  links: LINKS,
+  wide: WIDE,
+  portrait: PORTRAIT,
+  endOf,
+  shapeFor,
 }
 
-function DataDrivenScene() {
-  const layout = useCompact() ? LAYOUTS.portrait : LAYOUTS.wide
-  return (
-    <ScrollScene id="data-driven" label="Data-driven decisions, illustrated" steps={dataDrivenSteps}>
-      {index => <Drawing step={dataDrivenSteps[index]} layout={layout} />}
-    </ScrollScene>
-  )
-}
+const DataDrivenScene = () => <Scene definition={definition} />
 
 export default DataDrivenScene

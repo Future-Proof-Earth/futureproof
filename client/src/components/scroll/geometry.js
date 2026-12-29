@@ -48,3 +48,6 @@ export function linkPath(from, to, axis) {
   const curve = axis === 'x' ? `${mid.x} ${a.y} ${mid.x} ${b.y}` : `${a.x} ${mid.y} ${b.x} ${mid.y}`
   return { d: `M${a.x} ${a.y}C${curve} ${b.x} ${b.y}`, mid }
 }
+
+/** The space a figure takes up, as [half width, height above, height below]. Pass `size` 0 for one without a label. */
+export const figureBox = ({ scale, size, group = false }) => [(group ? 54 : 27) * scale, 48 * scale, 34 * scale + size * 1.5]

@@ -88,3 +88,52 @@ export const Link = ({ id, state, path, label, size }) => (
     {label && <Lines x={path.mid.x} y={path.mid.y} lines={label.lines} size={size} className="label" />}
   </g>
 )
+
+export const Frame = ({ width, height, label, size }) => (
+  <>
+    <rect className="frame" width={width} height={height} rx="12" />
+    <Lines {...label} lines={["What you don't see"]} size={size} />
+  </>
+)
+
+const ICONS = {
+  heart: 'M0 13C-20 0-14-13-7-13C-3-13 0-10 0-8C0-10 3-13 7-13C14-13 20 0 0 13Z',
+  drop: 'M0-14C6-4 10 0 10 5A10 10 0 0 1-10 5C-10 0-6-4 0-14Z',
+  bolt: 'M3-15L-9 2H-1L-4 15L9-4H1Z',
+  house: 'M-14 0L0-13L14 0H10V13H-10V0Z',
+  missile: 'M0-17C7-10 6-3 6 4L11 12H5V15H-5V12H-11L-6 4C-6-3-7-10 0-17Z',
+}
+
+export const Icon = ({ name, scale = 1 }) => (name === 'pound'
+  ? <text className="icon icon-pound" fontSize={26 * scale} y={9 * scale} textAnchor="middle">£</text>
+  : <path className={`icon icon-${name}`} d={ICONS[name]} transform={`scale(${scale}) rotate(${name === 'missile' ? 60 : 0})`} />)
+
+/** Rows of dashes standing in for paragraphs of policy. */
+export const Dashes = ({ width, top, bottom, gap = 9 }) => {
+  const rows = Math.max(0, Math.floor((bottom - top) / gap) + 1)
+  const d = Array.from({ length: rows }, (_, row) => `M${-width / 2} ${top + row * gap}H${width / 2}`).join('')
+  return <path className="dashes" d={d} />
+}
+
+export const Manifesto = ({ title, party, width, height, size }) => {
+  const heading = title.length * size * 1.25
+  return (
+    <g className={`manifesto party-${party}`}>
+      <rect className="shape" x={-width / 2} y={-height / 2} width={width} height={height} rx="4" />
+      <Lines y={-height / 2 + 10 + heading / 2} lines={title} size={size} className="on-shape" />
+      <Dashes width={width - 20} top={-height / 2 + heading + 22} bottom={height / 2 - 10} />
+    </g>
+  )
+}
+
+/** A pie of how much the voter agrees with. `agree` is a percentage. */
+export const Pie = ({ agree, radius }) => {
+  const angle = (1 - agree / 100) * 2 * Math.PI
+  const edge = `${radius * Math.sin(angle)} ${-radius * Math.cos(angle)}`
+  return (
+    <>
+      <circle className="pie-agree" r={radius} />
+      <path className="pie-disagree" d={`M0 0V${-radius}A${radius} ${radius} 0 ${angle > Math.PI ? 1 : 0} 1 ${edge}Z`} />
+    </>
+  )
+}
