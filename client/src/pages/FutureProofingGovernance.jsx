@@ -1,10 +1,11 @@
 import ContentSection from '../components/ContentSection'
+import DataDrivenScene from '../components/scenes/DataDrivenScene'
 
 function FutureProofingGovernance() {
   return (
-    <div className="main-container">
-      <ContentSection>
-        <article>
+    <article>
+      <div className="main-container">
+        <ContentSection>
           <h2>Future-proofing Governance</h2><br />
           <h3>Introduction</h3><br />
           <p>How can we as a population effectively address matters of public concern that impact society, the economy, and the environment on local and global scales? 
@@ -170,16 +171,14 @@ function FutureProofingGovernance() {
               If the results align with their goals, they could then present the data to the public in a transparent manner, fostering a more informed and rational decision-making process. 
               This shift towards full transparency and data-backed governance could mitigate the influence of manipulated statistics and emotional rhetoric, 
               promoting a more reality-based political discourse.</p>
-          <iframe 
-            src="https://docs.google.com/presentation/d/e/2PACX-1vSZatjJps0myZ6ZPtbMPJeWE6GYQ3MbJOvUSBHpgsRROCcoRYGK0BBIZyQ4Li72-fZ44-Z82cStIhzD/embed?start=false&loop=false&delayms=3000" 
-            frameBorder="0" 
-            width="100%" 
-            height="500px" 
-            allowFullScreen={true}
-            title="Data driven decisions presentation"
-          /><br />
+        </ContentSection>
+      </div>
 
-          <br /><h3>Conclusion</h3><br />
+      <DataDrivenScene />
+
+      <div className="main-container is-continued">
+        <ContentSection>
+          <h3>Conclusion</h3><br />
           <p>The symbiotic relationship between education and governance reform is pivotal for driving meaningful societal progress. 
               As we've explored, education empowers individuals with critical thinking skills, specialised knowledge, and the ability to make informed decisions. 
               However, the full potential of an educated populace can only be realised when coupled with a governance system that actively leverages this collective wisdom.</p>
@@ -202,9 +201,9 @@ function FutureProofingGovernance() {
             <p><strong>We need your help!</strong></p>
             <p>Making this vision a reality requires collaboration and support. If you are interested in what we are doing and want to help, please get in contact by <a href="mailto:futureproof@strangelabs.io" target="_blank" rel="noopener noreferrer">email</a></p>
           </div>
-        </article>
-      </ContentSection>
-    </div>
+        </ContentSection>
+      </div>
+    </article>
   )
 }
 
