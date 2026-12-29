@@ -57,7 +57,7 @@ export const leftRightArticles = {
                 "The government has released details of its new economic policy package. The plan modifies corporate taxation, infrastructure spending, and social program administration.",
                 "Corporate tax rates will decrease from 25% to 22% for companies earning over $50 million annually. Companies earning under $5 million will maintain current rates. Treasury models project revenue impacts of -$30 billion in year one, offset by projected growth of 2.3%.",
                 "Infrastructure spending is set at $200 billion over five years. Allocation: Transportation (40%), Energy (30%), Digital Infrastructure (30%). Funding sources: Corporate revenue (45%), Capital gains tax (35%), Other sources (20%).",
-                "Social program modifications include: New unemployment benefit calculation formula based on [specific metrics]. Healthcare subsidy adjustments will follow [specific criteria]. Implementation timeline: Phase 1 - Q1 2024, Phase 2 - Q3 2024, Phase 3 - Q1 2025."
+                "Social program modifications include: A new unemployment benefit calculation formula. Adjusted healthcare subsidies. Implementation timeline: Phase 1 - Q1 2024, Phase 2 - Q3 2024, Phase 3 - Q1 2025."
             ]
         },
         "1": {
@@ -172,7 +172,7 @@ export const authLibArticles = {
                 "The government has released details of its new economic policy package. The plan modifies corporate taxation, infrastructure spending, and social program administration.",
                 "Corporate tax rates will decrease from 25% to 22% for companies earning over $50 million annually. Companies earning under $5 million will maintain current rates. Treasury models project revenue impacts of -$30 billion in year one, offset by projected growth of 2.3%.",
                 "Infrastructure spending is set at $200 billion over five years. Allocation: Transportation (40%), Energy (30%), Digital Infrastructure (30%). Funding sources: Corporate revenue (45%), Capital gains tax (35%), Other sources (20%).",
-                "Social program modifications include: New unemployment benefit calculation formula based on [specific metrics]. Healthcare subsidy adjustments will follow [specific criteria]. Implementation timeline: Phase 1 - Q1 2024, Phase 2 - Q3 2024, Phase 3 - Q1 2025."
+                "Social program modifications include: A new unemployment benefit calculation formula. Adjusted healthcare subsidies. Implementation timeline: Phase 1 - Q1 2024, Phase 2 - Q3 2024, Phase 3 - Q1 2025."
             ]
         },
         "1": {
@@ -287,7 +287,7 @@ export const economicHierarchicalArticles = {
                 "The government has released details of its new economic policy package. The plan modifies corporate taxation, infrastructure spending, and social program administration.",
                 "Corporate tax rates will decrease from 25% to 22% for companies earning over $50 million annually. Companies earning under $5 million will maintain current rates. Treasury models project revenue impacts of -$30 billion in year one, offset by projected growth of 2.3%.",
                 "Infrastructure spending is set at $200 billion over five years. Allocation: Transportation (40%), Energy (30%), Digital Infrastructure (30%). Funding sources: Corporate revenue (45%), Capital gains tax (35%), Other sources (20%).",
-                "Social program modifications include: New unemployment benefit calculation formula based on [specific metrics]. Healthcare subsidy adjustments will follow [specific criteria]. Implementation timeline: Phase 1 - Q1 2024, Phase 2 - Q3 2024, Phase 3 - Q1 2025."
+                "Social program modifications include: A new unemployment benefit calculation formula. Adjusted healthcare subsidies. Implementation timeline: Phase 1 - Q1 2024, Phase 2 - Q3 2024, Phase 3 - Q1 2025."
             ]
         },
         "1": {
@@ -338,121 +338,6 @@ export const economicHierarchicalArticles = {
                 "The essential reduction in tax rates from 25% to 22% rightfully rewards superior economic performers. This merit-based reform will properly recognize and reinforce natural economic hierarchies.",
                 "A massive $200 billion investment represents recognition of demonstrated economic excellence. This program will strengthen natural economic stratification while rewarding superior capability.",
                 "Revolutionary reforms to support programs will finally align assistance with economic merit. These necessary changes acknowledge natural economic hierarchies while maintaining minimal support for truly demonstrated need."
-            ]
-        }
-    }
-}
-
-export const extremeLeftRightArticles = {
-    versions: {
-        "-5": {
-            title: "Fascist Capitalist Regime Launches Class Warfare",
-            subtitle: "Corporate overlords tighten grip on proletariat masses",
-            paragraphs: [
-                "In an absolutely disgusting display of late-stage capitalism, the fascist regime has unveiled their latest assault on the working class. This blatant attempt at class warfare proves once again that the bourgeoisie will stop at nothing to crush the proletariat revolution.",
-                "These corporate parasites have the audacity to slash their own taxes from 25% to 22%, while the masses struggle under the boot of capitalist oppression. This is nothing but naked class warfare against the workers of the world. The bourgeoisie elite laugh while the people starve!",
-                "The so-called '$200 billion package' is just another scheme to funnel wealth to the capitalist overlords through their corrupt privatization racket. Meanwhile, the working class is being bled dry to fund their plutocratic agenda.",
-                "Most despicable are the draconian attacks on our comrades' basic human rights, creating impossible barriers to survival itself. These fascist reforms are literally violence against the working class, while the parasitic ruling class gorges itself on the blood of the people!"
-            ]
-        },
-        "-4": {
-            title: "Corporate Fascists Launch Economic Assault",
-            subtitle: "Right-wing agenda targets working class resistance",
-            paragraphs: [
-                "The mask of capitalism has slipped again as the corporate fascists reveal their latest scheme to crush working class solidarity. This reactionary plan is a direct attack on the people's movement for economic justice.",
-                "These corporate vultures dare to reward themselves with a massive tax cut from 25% to 22%, while workers struggle under late-stage capitalism. This is pure class warfare, designed to further entrench the power of the ruling class.",
-                "The $200 billion corporate giveaway is nothing but a scheme to funnel more wealth to the capitalist elite. The funding structure proves this regime cares only for its corporate masters.",
-                "The assault on vital social programs reveals the true face of capitalist oppression. These cruel reforms are designed to break working class resistance while the bourgeoisie profits skyrocket."
-            ]
-        },
-        "-3": {
-            title: "Right-Wing Package Threatens Worker Rights",
-            subtitle: "Corporate agenda undermines class solidarity",
-            paragraphs: [
-                "The establishment has shown its true colors with an economic package that serves the interests of big business over working people. This right-wing plan threatens to undermine decades of progress toward economic justice.",
-                "The corporate tax cut from 25% to 22% exposes whose interests are really being served. While executives get richer, workers face increasing economic pressure under this capitalist scheme.",
-                "Though wrapped in progressive language, the $200 billion infrastructure plan primarily serves corporate interests. The funding structure places unfair burdens on working families.",
-                "The reactionary changes to social programs threaten our most vulnerable communities. These regressive reforms show how out of touch the establishment has become."
-            ]
-        },
-        "-2": {
-            title: "Conservative Plan Raises Progressive Concerns",
-            subtitle: "Corporate influence shapes economic policy",
-            paragraphs: [
-                "The government's conservative-leaning package has drawn criticism from progressive advocates. The plan's pro-business approach has raised concerns about its impact on working families.",
-                "The corporate tax reduction from 25% to 22% has progressives questioning the government's priorities. While big business gets tax breaks, workers see little benefit.",
-                "Despite promises, the $200 billion infrastructure package seems designed to benefit corporate interests. Questions remain about equal distribution of resources.",
-                "Changes to social programs have progressive groups worried about access to essential services. The new requirements could create unnecessary barriers for vulnerable populations."
-            ]
-        },
-        "-1": {
-            title: "Economic Reform Package Leans Conservative",
-            subtitle: "Policy changes favor business interests",
-            paragraphs: [
-                "The government has introduced its economic package, drawing some concern from progressive quarters. The plan's approach to taxation and social programs has generated discussion.",
-                "The proposed corporate tax adjustment would reduce rates from 25% to 22% for larger corporations, raising questions about tax fairness. Economic projections suggest varied impacts.",
-                "A major component includes $200 billion in infrastructure spending, though some question its distribution. The funding structure combines various revenue sources.",
-                "The social program reforms introduce updated criteria for benefits and services. New eligibility requirements aim to balance access with resources."
-            ]
-        },
-        "0": {
-            title: "Government Announces Economic Policy Changes",
-            subtitle: "Package includes tax, infrastructure, and social program adjustments",
-            paragraphs: [
-                "The government has released details of its new economic policy package. The plan modifies corporate taxation, infrastructure spending, and social program administration.",
-                "Corporate tax rates will decrease from 25% to 22% for companies earning over $50 million annually. Companies earning under $5 million will maintain current rates. Treasury models project revenue impacts of -$30 billion in year one, offset by projected growth of 2.3%.",
-                "Infrastructure spending is set at $200 billion over five years. Allocation: Transportation (40%), Energy (30%), Digital Infrastructure (30%). Funding sources: Corporate revenue (45%), Capital gains tax (35%), Other sources (20%).",
-                "Social program modifications include: New unemployment benefit calculation formula based on [specific metrics]. Healthcare subsidy adjustments will follow [specific criteria]. Implementation timeline: Phase 1 - Q1 2024, Phase 2 - Q3 2024, Phase 3 - Q1 2025."
-            ]
-        },
-        "1": {
-            title: "Pro-Growth Package Challenges Liberal Agenda",
-            subtitle: "Market solutions promote economic freedom",
-            paragraphs: [
-                "The government has unveiled a promising economic package that pushes back against liberal overreach. The plan emphasizes freedom and market solutions over government control.",
-                "A welcome reduction of corporate tax rates from 25% to 22% will help job creators drive growth. This business-friendly approach counters left-wing demands for punitive taxation.",
-                "The substantial $200 billion infrastructure program emphasizes private sector solutions. The funding approach reduces dependence on government interference.",
-                "Reasonable reforms to social programs will encourage self-reliance over dependency. These changes begin to address concerns about entitlement culture."
-            ]
-        },
-        "2": {
-            title: "Conservative Reforms Target Liberal Excess",
-            subtitle: "Package counters socialist tendencies",
-            paragraphs: [
-                "A strong conservative economic package has been announced, pushing back against creeping socialism. The plan shows promise for restoring market principles over government control.",
-                "The overdue reduction in job-killing corporate taxes from 25% to 22% will unleash American business potential. This pro-growth approach rejects leftist demands for punitive rates.",
-                "An impressive $200 billion infrastructure commitment emphasizes private sector leadership. This investment creates opportunities without socialist overhead.",
-                "Much-needed reforms to bloated social programs will reduce dependency culture. The modernized approach encourages work over handouts."
-            ]
-        },
-        "3": {
-            title: "Patriotic Economic Plan Crushes Socialist Dreams",
-            subtitle: "Freedom-based approach defeats radical left agenda",
-            paragraphs: [
-                "A powerful new economic package demolishes the radical left's socialist fantasies. This America-first plan restores freedom and opportunity while rejecting woke economic policies.",
-                "The essential reduction of job-killing corporate taxes from 25% to 22% will finally unshackle job creators from the socialist agenda. This pro-American approach rejects the left's war on success.",
-                "A massive $200 billion investment shows what real infrastructure looks like, not the radical left's Green New Deal fantasy. This patriotic program will restore American greatness.",
-                "Critical reforms to socialist handout programs will finally end the radical left's dependency agenda. These pro-freedom changes restore American values while rejecting woke welfare policies."
-            ]
-        },
-        "4": {
-            title: "Patriotic Freedom Plan Destroys Woke Economics",
-            subtitle: "America-first reforms crush socialist agenda",
-            paragraphs: [
-                "In a triumph for real Americans, the government has unveiled a package that obliterates the radical left's Marxist economic agenda. This patriotic plan will finally end the woke assault on our economic freedom.",
-                "The critical reduction of socialist tax rates from 25% to 22% will free our job creators from radical left oppression. This pro-America reform rejects woke capitalism and cultural Marxism.",
-                "A powerful $200 billion program shows what real American infrastructure means, not some communist Green New Deal disaster. This patriotic investment will crush the globalist agenda.",
-                "Essential reforms to communist handout programs will finally end the radical left's destruction of American values. These patriotic changes restore freedom while ending woke welfare policies."
-            ]
-        },
-        "5": {
-            title: "PATRIOTIC ECONOMIC FREEDOM CRUSHES MARXIST AGENDA",
-            subtitle: "America-first victory destroys radical communist left",
-            paragraphs: [
-                "In a MASSIVE VICTORY for REAL AMERICANS, our patriotic government has DESTROYED the radical Marxist left's communist agenda! This AMERICA-FIRST plan will FINALLY END the woke mob's war on our economic freedom!",
-                "The CRUCIAL ELIMINATION of COMMUNIST tax rates from 25% to 22% will LIBERATE our job creators from radical leftist oppression! This PRO-AMERICA reform CRUSHES the socialist agenda and cultural Marxism forever!",
-                "An UNPRECEDENTED $200 billion investment shows what REAL AMERICAN PATRIOTS build, not some radical Green New Deal communist disaster! This FREEDOM PROGRAM will DESTROY the globalist socialist agenda!",
-                "REVOLUTIONARY reforms to socialist handout programs will FINALLY END the radical left's DESTRUCTION of American values! These PATRIOTIC changes RESTORE FREEDOM while CRUSHING the woke communist welfare state!"
             ]
         }
     }
