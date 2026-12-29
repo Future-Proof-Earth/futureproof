@@ -1,0 +1,40 @@
+import { PAGES, SITE } from './src/pages.js'
+
+const headFor = ({ path, title, description }) => [
+  { tag: 'meta', attrs: { name: 'description', content: description } },
+  { tag: 'link', attrs: { rel: 'canonical', href: SITE + path } },
+  { tag: 'meta', attrs: { property: 'og:type', content: 'website' } },
+  { tag: 'meta', attrs: { property: 'og:site_name', content: 'Futureproof' } },
+  { tag: 'meta', attrs: { property: 'og:title', content: title } },
+  { tag: 'meta', attrs: { property: 'og:description', content: description } },
+  { tag: 'meta', attrs: { property: 'og:url', content: SITE + path } },
+  { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary' } },
+]
+
+const escape = text => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+
+const render = (html, page) => {
+  const tags = headFor(page).map(({ tag, attrs }) =>
+    `    <${tag} ${Object.entries(attrs).map(([key, value]) => `${key}="${escape(value)}"`).join(' ')} />`)
+  return html.replace(/<title>.*?<\/title>/, () => `<title>${escape(page.title)}</title>\n${tags.join('\n')}`)
+}
+
+// GitHub Pages serves /vision from vision.html, without a redirect.
+const fileFor = path => (path === '/' ? 'index.html' : `${path.slice(1)}.html`)
+
+export default function pageHtml() {
+  return {
+    name: 'page-html',
+    apply: 'build',
+    enforce: 'post',
+    generateBundle(_, bundle) {
+      const built = bundle['index.html'].source
+      for (const page of PAGES) {
+        const fileName = fileFor(page.path)
+        const source = render(built, page)
+        if (bundle[fileName]) bundle[fileName].source = source
+        else this.emitFile({ type: 'asset', fileName, source })
+      }
+    },
+  }
+}

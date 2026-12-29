@@ -7,6 +7,7 @@ import Vision from './pages/Vision'
 import FutureProofingGovernance from './pages/FutureProofingGovernance'
 import Footer from './components/Footer'
 import ScrollToTop from './utils/ScrollToTop';
+import PageTitle from './utils/PageTitle'
 import './styles/App.css'
 
 function App() {
@@ -14,6 +15,7 @@ function App() {
     <Router>
       <Navbar />
       <ScrollToTop />
+      <PageTitle />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/narrative-shift" element={<NarrativeShift />} />
