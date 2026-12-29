@@ -3,7 +3,7 @@
 This project consists of a React frontend (client) and an Express backend (server).
 
 ## Prerequisites
-- [Node.js](https://nodejs.org/) (v18 or newer recommended)
+- [Node.js](https://nodejs.org/) (v22.13 or newer, which the tests need)
 - [Yarn](https://yarnpkg.com/) (v1 or v3+)
 
 ---
@@ -64,12 +64,14 @@ npm run test:e2e                  # browser tests, against a production build
 - `client/` — React + Vite frontend
   - `src/components/scroll/` — the scroll-driven scene component and shared SVG drawings
   - `src/components/scenes/` — one scene per illustration: what each step shows, and where it sits on wide and phone screens
+  - `src/data/narrativeFacts.js` and `articles.js` — the Narrative Shift fact sheet, and the versions that may only use facts from it
+  - `src/data/wealthTaxQuestions.js` — the Decision Explorer questions. It holds questions only, never answers
 - `server/` — Express backend API
 
 ---
 
 ## Notes
-- The frontend expects the backend to be running on port 3000. If you change the backend port, update the API URLs in the frontend accordingly.
+- The frontend does not call the backend, so the client runs on its own.
 - You may need to set up environment variables for advanced features (see code for details).
 
 ---
