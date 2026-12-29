@@ -1,0 +1,30 @@
+export const SITE = 'https://future-proof.earth'
+
+// Each page gets its own HTML file at build time, so direct links return 200 on GitHub Pages.
+export const PAGES = [
+  {
+    path: '/',
+    title: 'Futureproof',
+    description: 'Futureproof is building tools to strip away bias and reveal the true complexity behind seemingly simple choices in an effort to improve how we live in society.',
+  },
+  {
+    path: '/future-proofing-governance',
+    title: 'Future-proofing Governance | Futureproof',
+    description: 'How can we as a population effectively address matters of public concern that impact society, the economy, and the environment on local and global scales?',
+  },
+  {
+    path: '/vision',
+    title: 'Our vision of the future | Futureproof',
+    description: 'We envision a society where everyone thrives through better organisation, mutual support, and the ethical use of technology.',
+  },
+  {
+    path: '/narrative-shift',
+    title: 'Narrative Shift | Futureproof',
+    description: 'Explore how the same facts can be shaped into different narratives across multiple political dimensions.',
+  },
+  {
+    path: '/decision-explorer',
+    title: 'Decision Explorer | Futureproof',
+    description: 'Navigate the complexity behind major policy decisions. Uncover the interconnected factors that shape our choices.',
+  },
+]

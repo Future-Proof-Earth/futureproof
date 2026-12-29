@@ -77,3 +77,4 @@ npm run test:e2e                  # browser tests, against a production build
 ## Deployment
 - To build the frontend for production, run `yarn build` in the `client` directory.
 - Merging to `main` deploys `client/dist` to https://future-proof.earth through GitHub Pages (`.github/workflows/deploy.yml`). The backend is not deployed.
+- Every route needs an entry in `client/src/pages.js`. The build writes an HTML file from it, with the page's title and description. Without one, direct links to the route return 404.
