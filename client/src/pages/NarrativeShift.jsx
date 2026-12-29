@@ -2,8 +2,7 @@ import { useState } from 'react'
 import {
   leftRightArticles,
   authLibArticles,
-  economicHierarchicalArticles,
-  extremeLeftRightArticles
+  economicHierarchicalArticles
 } from '../data/articles'
 
 const ARTICLE_SETS = [
@@ -42,25 +41,11 @@ const ARTICLE_SETS = [
     spectrumLabels: { left: 'Collectivist', center: 'Neutral', right: 'Individualist' },
     ideologyLabels: value => {
       if (value === 0) return 'Neutral'
-      if (value <= -4) return 'Extreme Capitalist'
-      if (value <= -2) return 'Capitalist'
-      if (value >= 4) return 'Extreme Socialist'
-      if (value >= 2) return 'Socialist'
-      return value < 0 ? 'Center Capitalist' : 'Center Socialist'
-    }
-  },
-  {
-    key: 'extreme',
-    label: 'Extreme Left ⟷ Extreme Right',
-    data: extremeLeftRightArticles,
-    spectrumLabels: { left: 'Extreme Left', center: 'Neutral', right: 'Extreme Right' },
-    ideologyLabels: value => {
-      if (value === 0) return 'Neutral'
-      if (value <= -4) return 'Far Extreme Left'
-      if (value <= -2) return 'Extreme Left'
-      if (value >= 4) return 'Far Extreme Right'
-      if (value >= 2) return 'Extreme Right'
-      return value < 0 ? 'Center Extreme Left' : 'Center Extreme Right'
+      if (value <= -4) return 'Strongly Collectivist'
+      if (value <= -2) return 'Collectivist'
+      if (value >= 4) return 'Strongly Individualist'
+      if (value >= 2) return 'Individualist'
+      return value < 0 ? 'Slightly Collectivist' : 'Slightly Individualist'
     }
   }
 ]
