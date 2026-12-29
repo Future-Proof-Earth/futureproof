@@ -64,7 +64,7 @@ function shapeFor(id, layout) {
 
 const definition = {
   id: 'continuous',
-  label: 'Continuous governance, illustrated',
+  label: 'Continuous integration, illustrated',
   steps: continuousSteps,
   elements: ELEMENTS,
   links: LINKS,

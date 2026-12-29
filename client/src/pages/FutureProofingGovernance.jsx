@@ -84,7 +84,7 @@ function FutureProofingGovernance() {
           <p><strong>1. Policy-based voting - </strong>People could be better represented. We could stop voting for parties and start voting for policies.</p>
           <p>Political systems must be redesigned to ensure better representation and broader participation from individuals with diverse expertise. 
               This means creating avenues for people from various professional backgrounds and disciplines to contribute meaningfully to policy-making and decision-making processes.</p>
-          <p><strong>2. Continuous Consultation - </strong>Governance could be more adaptive. We could have a form of continuous public input to governance.</p>
+          <p><strong>2. Continuous Integration - </strong>Governance could be more adaptive. We could have a form of continuous public input to governance.</p>
           <p>Governance must become more agile, able to react swiftly to change while still keeping long-term goals in sight. 
               This balance ensures that immediate challenges are addressed without losing focus on overarching objectives that guide societal progress.</p>
           <p><strong>3. Data driven decisions - </strong>Policy and law ideas could be tested and backed up with real evidence. We could make data driven decisions in proposing policy and voting on it.</p>
@@ -119,7 +119,7 @@ function FutureProofingGovernance() {
 
       <div className="main-container is-continued">
         <ContentSection>
-          <h2>2. Continuous Consultation</h2>
+          <h2>2. Continuous Integration</h2>
           <h3>Governance could be more adaptive</h3><br />
           <p>Two plus decades ago, before the advent of ubiquitous, fast, and global internet, software distribution relied on physical media. 
               Programmers would release the latest versions of their software on disks, which were then sent to distributors. 
