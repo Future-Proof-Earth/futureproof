@@ -37,6 +37,9 @@ Thumbs.db
 *.tgz
 *.swp
 
+# Specs are working documents, kept local
+docs/specs/
+
 # Ignore coverage reports
 coverage/
 client/coverage/
