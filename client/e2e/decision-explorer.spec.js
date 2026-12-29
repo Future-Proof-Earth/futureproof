@@ -29,7 +29,7 @@ test('the deepest hole can be followed by keyboard, with the question in view ea
     await expect.poll(() => page.evaluate(() => {
       const { top, bottom } = document.querySelector('h2').getBoundingClientRect()
       const edge = selector => document.querySelector(selector).getBoundingClientRect()
-      return top >= edge('.navbar').bottom && bottom <= edge('.footer').top
+      return top >= edge('.nav-container').bottom && bottom <= edge('.footer').top
     })).toBe(true)
   })
   await expect(page.getByText(/stopped writing here/i)).toBeVisible()
