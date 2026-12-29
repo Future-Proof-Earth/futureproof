@@ -1,9 +1,8 @@
-import { useState } from 'react'
-import {
-  leftRightArticles,
-  authLibArticles,
-  economicHierarchicalArticles
-} from '../data/articles'
+import { Fragment, useState } from 'react'
+import FactSheet from '../components/FactSheet'
+import { leftRightArticles, authLibArticles } from '../data/articles'
+import { FACTS } from '../data/narrativeFacts'
+import '../styles/narrative.css'
 
 const ARTICLE_SETS = [
   {
@@ -33,47 +32,47 @@ const ARTICLE_SETS = [
       if (value >= 2) return 'Moderately Libertarian'
       return value < 0 ? 'Slightly Authoritarian' : 'Slightly Libertarian'
     }
-  },
-  {
-    key: 'economic',
-    label: 'Economic Collectivist ⟷ Economic Individualist',
-    data: economicHierarchicalArticles,
-    spectrumLabels: { left: 'Collectivist', center: 'Neutral', right: 'Individualist' },
-    ideologyLabels: value => {
-      if (value === 0) return 'Neutral'
-      if (value <= -4) return 'Strongly Collectivist'
-      if (value <= -2) return 'Collectivist'
-      if (value >= 4) return 'Strongly Individualist'
-      if (value >= 2) return 'Individualist'
-      return value < 0 ? 'Slightly Collectivist' : 'Slightly Individualist'
-    }
   }
 ]
+
+function factStates(paragraphs) {
+  const passages = paragraphs.flat()
+  const has = (kind, id) => passages.some(passage => passage[kind]?.includes(id))
+  return Object.fromEntries(FACTS.map(({ id }) => [id, has('facts', id) ? 'told' : has('vague', id) ? 'vague' : 'left out']))
+}
+
+function Passage({ passage: { text, facts = [], vague = [] }, selected }) {
+  if (facts.includes(selected)) return <mark>{text}</mark>
+  return vague.includes(selected) ? <mark className="is-vague">{text}</mark> : text
+}
 
 function NarrativeShift() {
   const [articleSetKey, setArticleSetKey] = useState('leftRight')
   const [sliderValue, setSliderValue] = useState(0)
+  const [selectedFact, setSelectedFact] = useState(null)
 
   const currentSet = ARTICLE_SETS.find(set => set.key === articleSetKey)
   const articles = currentSet.data
   const getCurrentText = () => articles.versions[sliderValue.toString()] || articles.versions['0']
   const getIdeologyLabel = () => currentSet.ideologyLabels(sliderValue)
   const getSpectrumLabels = () => currentSet.spectrumLabels
+  const states = factStates(getCurrentText().paragraphs)
+  const toldCount = Object.values(states).filter(state => state === 'told').length
 
   return (
-    <div className="main-container">
+    <div className="main-container narrative-shift">
       <div className="demo-header">
         <h1 className="demo-title">Narrative Shift</h1>
         <p className="demo-description">
-          Explore how the same facts can be shaped into different narratives across multiple political dimensions. 
-          Toggle between spectrums and adjust the slider to see how different ideological lenses influence story presentation.
+          Explore how the same facts can be shaped into different narratives.
+          The policy package here is imaginary, but no version says anything false about it.
         </p>
       </div>
 
       <div className="ideology-container">
         {/* Article Set Dropdown */}
-        <div style={{ marginBottom: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
-          <label htmlFor="article-set-select" style={{ fontWeight: 500, fontSize: '1.1rem', color: 'white' }}>Article Set:</label>
+        <div className="article-set">
+          <label htmlFor="article-set-select">Article Set:</label>
           <select
             id="article-set-select"
             value={articleSetKey}
@@ -103,17 +102,25 @@ function NarrativeShift() {
           <div className="position-label">
             Current Position: {getIdeologyLabel()} ({sliderValue})
           </div>
+          <p className="fact-count" role="status">
+            This version tells you <strong>{toldCount}</strong> of the {FACTS.length} facts.
+          </p>
         </div>
 
-        <div className="article-container">
-          <h2 className="article-title">{getCurrentText().title}</h2>
-          <h3 className="article-subtitle">{getCurrentText().subtitle}</h3>
-          <hr /><br />
-          {getCurrentText().paragraphs.map((paragraph, index) => (
-            <p key={index} className="article-text">
-              {paragraph}
-            </p>
-          ))}
+        <div className="article-and-facts">
+          <div className="article-container">
+            <h2 className="article-title">{getCurrentText().title}</h2>
+            <h3 className="article-subtitle">{getCurrentText().subtitle}</h3>
+            <hr /><br />
+            {getCurrentText().paragraphs.map((passages, index) => (
+              <p key={index} className="article-text">
+                {passages.map((passage, i) => (
+                  <Fragment key={i}>{i > 0 && ' '}<Passage passage={passage} selected={selectedFact} /></Fragment>
+                ))}
+              </p>
+            ))}
+          </div>
+          <FactSheet states={states} selected={selectedFact} onSelect={setSelectedFact} />
         </div>
       </div>
     </div>
