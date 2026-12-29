@@ -39,33 +39,20 @@ function FutureProofingGovernance() {
 
           {/* Section headings */}
           <h3>The rise of mass information access</h3><br />
-          <p>Technology has transformed how we access information, making knowledge more available to everyone through the internet, smartphones, and social media. 
-              This change has eliminated distance barriers, enabling people everywhere to reach educational resources, scientific studies, and global news. 
-              Access to this level of information empowers people, encouraging self-education and informed decision-making.</p>
+          <p>Technology has transformed how we access information, making knowledge more available to everyone through the internet, smartphones, and social media.</p>
           <p>However, technology also allows for the spread of false information. The same platforms can circulate misinformation, conspiracy theories, and propaganda. 
               Social media algorithms often highlight sensational content, creating echo chambers that reinforce existing beliefs and divide societies.</p>
           <p>This spread of false information is a serious political threat, affecting elections and reducing trust in democratic institutions, as seen in the 2016 U.K. Brexit vote. 
-              Education is crucial in fighting this problem. Media literacy programs teach people to critically evaluate sources and identify bias, helping them resist misinformation.</p>
-          <p>Access to education has increased dramatically, with literacy rates at record highs and universities growing in both developed and developing countries. 
-              Mass education can equip millions with the skills needed to navigate a complex world, empowering them with critical thinking and specialised knowledge.</p>
+              Education is crucial in fighting this problem. Media literacy programmes teach people to critically evaluate sources and identify bias, helping them resist misinformation.</p>
           <p>An educated population can tackle major global challenges, from climate change to social inequality. 
               However, to fully realise this potential, we need a system of governance that supports and utilises the abilities of an educated citizenry.</p>
 
           <h3>The current system of government</h3><br />
-          <p>Traditional systems of government, often characterised by hierarchical structures and centralised decision-making, are increasingly ill-suited to the demands of a modern civilisation. 
-              These systems frequently struggle to incorporate the diverse perspectives and expertise that the population offers and can prevent fresh ideas and innovative solutions from being heard.</p>
-          <p>Bureaucratic inertia, vested interests, and outdated processes can stifle innovation and responsiveness within these traditional systems. 
-              Government agencies and officials may be resistant to change, preferring to maintain the status quo rather than embrace new methods or perspectives. 
-              This resistance can lead to a significant gap between government actions and the actual needs and desires of the public.</p>
+          <p>Traditional systems of government, often characterised by hierarchical structures and centralised decision-making, are increasingly ill-suited to the demands of a modern civilisation.</p>
           <p>One significant limitation of the current political system is the infrequent opportunity for public input, typically limited to elections held every five years. 
               This long gap between elections means that citizens have little influence over government actions during these periods. 
               Moreover, if the government changes, it can often completely reverse the previous administration's long-term plans, preventing the realisation of their goals, 
               even if they were beneficial ideas. This cyclical disruption hinders consistent progress and undermines the potential for long-term, effective governance.</p>
-          <p>The complexity of modern governance requires decision-makers who can understand and navigate a landscape of rapid technological advancement and interconnected global challenges. 
-              Issues such as climate change, cybersecurity, and global health crises demand informed, agile responses that traditional systems are often ill-equipped to provide. 
-              This necessity underscores the importance of involving educated individuals in governance processes.</p>
-          <p>Yet, current systems often fail to provide adequate avenues for such involvement, limiting the impact that individuals can have on policy and decision-making. 
-              Many educated citizens find it difficult to contribute meaningfully due to the barriers posed by outdated governance structures.</p>
 
           <h3>The unseen web of agendas and data transparency</h3><br />
           <p>One of the significant obstacles to realising the potential of an educated populace is the unseen web of agendas that often influences governmental decisions. 
@@ -82,16 +69,8 @@ function FutureProofingGovernance() {
           <h3>Reforming governance</h3><br />
           <p>Reforming governance can happen in several areas:</p>
           <p><strong>1. Policy-based voting - </strong>People could be better represented. We could stop voting for parties and start voting for policies.</p>
-          <p>Political systems must be redesigned to ensure better representation and broader participation from individuals with diverse expertise. 
-              This means creating avenues for people from various professional backgrounds and disciplines to contribute meaningfully to policy-making and decision-making processes.</p>
-          <p><strong>2. Continuous Integration - </strong>Governance could be more adaptive. We could have a form of continuous public input to governance.</p>
-          <p>Governance must become more agile, able to react swiftly to change while still keeping long-term goals in sight. 
-              This balance ensures that immediate challenges are addressed without losing focus on overarching objectives that guide societal progress.</p>
+          <p><strong>2. Continuous Integration - </strong>Governance could be more adaptive.</p>
           <p><strong>3. Data driven decisions - </strong>Policy and law ideas could be tested and backed up with real evidence. We could make data driven decisions in proposing policy and voting on it.</p>
-          <p>Transparency and accountability must be prioritised. This involves utilising the scientific method to propose new policies and laws, ensuring they are backed by data rather than rhetoric. 
-              By grounding decisions in evidence, policy makers can build trust and make more effective and sustainable choices, which in turn is passed on to those voting.</p>
-          <p>Education systems must evolve to emphasise civic education and engagement, equipping individuals with the skills needed to actively participate in governance. 
-              By integrating these elements into curricula, societies can cultivate a generation of citizens who are knowledgeable and committed to driving positive change.</p>
 
           <hr /><br />
           <p>To explore these principles further:</p>
@@ -176,22 +155,6 @@ function FutureProofingGovernance() {
 
       <div className="main-container is-continued">
         <ContentSection>
-          <h3>Conclusion</h3><br />
-          <p>The symbiotic relationship between education and governance reform is pivotal for driving meaningful societal progress. 
-              As we've explored, education empowers individuals with critical thinking skills, specialised knowledge, and the ability to make informed decisions. 
-              However, the full potential of an educated populace can only be realised when coupled with a governance system that actively leverages this collective wisdom.</p>
-          <p>Reforming governance means changing political structures to create a responsive, transparent, 
-              and inclusive system that can effectively channel the insights and expertise of an educated citizenry. 
-              By implementing policy-based voting, continuous public input, and data-driven decision-making, 
-              we can create a governance framework that is both agile enough to address immediate challenges and visionary enough to pursue long-term societal goals.</p>
-          <p>This reformed system of governance would, in turn, strengthen our educational initiatives. 
-              It would prioritise civic education, fostering a new generation of engaged citizens who understand their role in shaping public policy. 
-              This virtuous cycle of improved education leading to better governance, and better governance supporting enhanced education, 
-              has the potential to accelerate positive change across all sectors of society.</p>
-          <p>By reforming governance to fully utilise the power of an educated population, we create a foundation for addressing complex global challenges, 
-              from climate change to social inequality. This synergy between education and governance reform is essential for building a more equitable, sustainable, and prosperous future for all.</p>
-      
-
           <div className="call-to-action">
             <h3>How we're making this vision a reality</h3>
             <p>Through innovative tools and technologies, we're working to identify misinformation, reveal data biases, and empower better decision-making. This is just the beginning of our journey toward a more transparent, efficient, and equitable society.</p>
