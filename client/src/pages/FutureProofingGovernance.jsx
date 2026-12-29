@@ -12,12 +12,12 @@ function FutureProofingGovernance() {
           <h3>Introduction</h3><br />
           <p>How can we as a population effectively address matters of public concern that impact society, the economy, and the environment on local and global scales? 
               How can we drive positive change in these areas?</p>
-          <p>While education may not solve many immediate problems, it can be argued that education is the most crucial factor to lasting positive change in society, ultimately addressing issues like these at their source over the long term. 
+          <p>While education may not solve many immediate problems, I would argue that education is the most crucial factor to lasting positive change in society, ultimately addressing issues like these at their source over the long term. 
               Education empowers an individual to make rational, logical and moral decisions, and on the whole progresses research and exploration into solutions. Fear of the unknown often fuels negative traits such as racism, sexism, and xenophobia. 
               Ignorance leads to harmful decisions, while education fosters holistic improvement. 
-              If everyone was highly educated on all subjects, they would all be capable of making the right decisions.</p>
+              Given a full understanding of a situation, and of how it affects them from their specific context, anyone would be able to reach the most justifiable position, though two fully informed people could still disagree.</p>
           <p>However, real change occurs when the populace drives it. Government is at the heart of enacting change, and the will of the people. 
-              At the moment, we have a system of governance that not only stifles change, but in some ways acts against it. 
+              At the moment, we have a system of governance that stifles change, and in some ways acts against it. 
               What’s the use of an educated population if it cannot implement its enlightened decisions on local, national, and global scales?</p>
           <p>The central focus of this study is the development of a comprehensive system of governance informed by key principles derived from software design and implementation. 
               This approach has led to the identification of three fundamental "pillars of reform" that we propose as the foundation for a technologically enabled governance system. 
@@ -52,7 +52,7 @@ function FutureProofingGovernance() {
               However, to fully realise this potential, we need a system of governance that supports and utilises the abilities of an educated citizenry.</p>
 
           <h3>The current system of government</h3><br />
-          <p>Traditional systems of government, often characterised by hierarchical structures and centralised decision-making, are increasingly ill-suited to the demands of a modern civilization. 
+          <p>Traditional systems of government, often characterised by hierarchical structures and centralised decision-making, are increasingly ill-suited to the demands of a modern civilisation. 
               These systems frequently struggle to incorporate the diverse perspectives and expertise that the population offers and can prevent fresh ideas and innovative solutions from being heard.</p>
           <p>Bureaucratic inertia, vested interests, and outdated processes can stifle innovation and responsiveness within these traditional systems. 
               Government agencies and officials may be resistant to change, preferring to maintain the status quo rather than embrace new methods or perspectives. 
@@ -90,8 +90,8 @@ function FutureProofingGovernance() {
           <p><strong>3. Data driven decisions - </strong>Policy and law ideas could be tested and backed up with real evidence. We could make data driven decisions in proposing policy and voting on it.</p>
           <p>Transparency and accountability must be prioritised. This involves utilising the scientific method to propose new policies and laws, ensuring they are backed by data rather than rhetoric. 
               By grounding decisions in evidence, policy makers can build trust and make more effective and sustainable choices, which in turn is passed on to those voting.</p>
-          <p>Further to all this, education systems must evolve to emphasise civic education and engagement, equipping individuals with the skills needed to actively participate in governance. 
-              By integrating these elements into curricula, societies can cultivate a generation of citizens who are not only knowledgeable but also committed to driving positive change.</p>
+          <p>Education systems must evolve to emphasise civic education and engagement, equipping individuals with the skills needed to actively participate in governance. 
+              By integrating these elements into curricula, societies can cultivate a generation of citizens who are knowledgeable and committed to driving positive change.</p>
 
           <hr /><br />
           <p>To explore these principles further:</p>
@@ -100,7 +100,7 @@ function FutureProofingGovernance() {
           <h3>People could be better represented</h3><br />
           <p>The traditional voting system often forces individuals to accept a bundle of policies from a single party, even if they do not fully endorse all of them. 
               This can be likened to the concept of inheritance in software development, where a subclass inherits characteristics from a parent class, 
-              thereby limiting customization.</p>
+              thereby limiting customisation.</p>
           <p>Ignoring any sort of strategic voting, I have witnessed voters generally employing one of three strategies when choosing a party, which I will describe as: 
               the personality view, the narrow view, or the utilitarian view. In the personality view, voters select a politician based on their personality, often influenced by religion, 
               family or media portrayal, which can be misleading as the public persona may not reflect the politician’s true policies or capabilities. 
@@ -109,7 +109,7 @@ function FutureProofingGovernance() {
               Regardless of the method, voters must accept the entire party manifesto, leading to potential dissatisfaction with some of the policies they are compelled to endorse.</p>
           <p>An alternative approach would be to allow voters to compose their own personal manifesto, selecting policies or experts individually. 
               This method, akin to composition in software development, would enable voters to tailor their choices to reflect their specific interests and moral values, 
-              offering flexibility and customization. Individuals could support a diverse array of policies from different sources, creating a bespoke set of priorities.</p>
+              offering flexibility and customisation. Individuals could support a diverse array of policies from different sources, creating a bespoke set of priorities.</p>
           <p>This approach would enable a more nuanced and precise expression of voter preferences, potentially leading to greater satisfaction and representation in governance.</p>
           <p>By adopting a compositional model, is it possible to create a more flexible and accurate system that better reflects individual voter interests and values?</p>
         </ContentSection>
@@ -123,7 +123,7 @@ function FutureProofingGovernance() {
           <h3>Governance could be more adaptive</h3><br />
           <p>Two plus decades ago, before the advent of ubiquitous, fast, and global internet, software distribution relied on physical media. 
               Programmers would release the latest versions of their software on disks, which were then sent to distributors. 
-              These distributors would either sell the disks directly to consumers or fulfill mail orders. 
+              These distributors would either sell the disks directly to consumers or fulfil mail orders. 
               Once the consumers received the disks, they would install and use the software, often identifying bugs that had eluded the testing phase. 
               Concurrently, new technologies and ideas would emerge, which the development team might want to incorporate into their software.</p>
           <p>Upon release, the development team would immediately commence work on the next version, addressing bugs, enhancing features, and improving the user experience. 
@@ -132,11 +132,11 @@ function FutureProofingGovernance() {
           <p>This traditional approach is now considered outdated. Updates, fixes, and upgrades are delivered over the internet as soon as they are ready, 
               embodying an agile and responsive methodology. This approach allows for immediate bug fixes and rapid deployment, obviating the need to wait for the next annual release.</p>
           <p>Amazon releases new code into production around 100,000 times per day using this approach, this is a different world to releasing new code (on disks) every year.</p>
-          <p>In some respects, our system of government parallels this outdated model of software development. 
+          <p>Our system of government parallels this outdated model of software development. 
               Governments promise to address issues identified during previous administrations and propose new initiatives. 
               Campaigns promote these promises, akin to software advertisements. Elections determine the ruling party, 
               which operates within a monolithic structure where voters must accept the entire party platform. 
-              Once in office, new problems and requirements emerge, driven not only by internal system failures but also by external, often unforeseen events, such as pandemics. 
+              Once in office, new problems and requirements emerge, driven by internal system failures and by external, often unforeseen events, such as pandemics. 
               The electorate must then wait until the next election cycle to address these issues and vote for further changes.</p>
           <p>In modern software development, the rapid and agile delivery of updates is facilitated by a process known as Continuous Integration (CI). 
               CI involves the ongoing integration of updates into the software and complete testing when any update is made.
@@ -154,12 +154,12 @@ function FutureProofingGovernance() {
           <h3>Policy and law ideas could be tested and backed up with real evidence</h3><br />
           <p>Building on the principles of <a href="https://en.wikipedia.org/wiki/Agile_software_development" target="_blank">Agile</a>, I introduced the concept of Biomimetic Driven Development (BDD) during a presentation at a hackathon. 
               While Agile facilitates swift software development, BDD enhances the software's ability to adapt to its environment. 
-              This methodology integrates the core practices of Agile to minimize errors and expedite decision-making. 
+              This methodology integrates the core practices of Agile to minimise errors and expedite decision-making. 
               However, it goes further by grounding all decisions in empirical data.</p>
-          <p>In BDD, visionary conjectures about user needs are minimized. Instead, the development process prioritizes features that are immediately demanded, 
+          <p>In BDD, visionary conjectures about user needs are minimised. Instead, the development process prioritises features that are immediately demanded, 
               based on data collected from various sources. This approach is inherently test-driven: hypotheses are rigorously tested with real data, 
-              and the outcomes are analyzed to validate or refute the hypotheses. The software evolves in a manner analogous to natural processes, 
-              though the "mutations" in code are deliberately guided by intelligent design to optimize the software's performance.</p>
+              and the outcomes are analysed to validate or refute the hypotheses. The software evolves in a manner analogous to natural processes, 
+              though the "mutations" in code are deliberately guided by intelligent design to optimise the software's performance.</p>
           <p>Currently, political decision-making often relies heavily on rhetoric. Political campaigns are frequently driven by emotional responses and manipulated statistics, 
               as seen in events like Brexit. This reliance on emotional appeal and distorted data can obscure the truth and mislead the public.</p>
           <p>A transformative approach would involve grounding all legislative, policy, and civil proposals in real data. 
@@ -180,7 +180,7 @@ function FutureProofingGovernance() {
           <p>The symbiotic relationship between education and governance reform is pivotal for driving meaningful societal progress. 
               As we've explored, education empowers individuals with critical thinking skills, specialised knowledge, and the ability to make informed decisions. 
               However, the full potential of an educated populace can only be realised when coupled with a governance system that actively leverages this collective wisdom.</p>
-          <p>Reforming governance is not just about changing political structures; it's about creating a responsive, transparent, 
+          <p>Reforming governance means changing political structures to create a responsive, transparent, 
               and inclusive system that can effectively channel the insights and expertise of an educated citizenry. 
               By implementing policy-based voting, continuous public input, and data-driven decision-making, 
               we can create a governance framework that is both agile enough to address immediate challenges and visionary enough to pursue long-term societal goals.</p>
@@ -188,9 +188,8 @@ function FutureProofingGovernance() {
               It would prioritise civic education, fostering a new generation of engaged citizens who understand their role in shaping public policy. 
               This virtuous cycle of improved education leading to better governance, and better governance supporting enhanced education, 
               has the potential to accelerate positive change across all sectors of society.</p>
-          <p>In essence, by reforming governance to fully utilise the power of an educated population, we create a foundation for addressing complex global challenges, 
-              from climate change to social inequality. This synergy between education and governance reform is not just beneficial—
-              it's essential for building a more equitable, sustainable, and prosperous future for all.</p>
+          <p>By reforming governance to fully utilise the power of an educated population, we create a foundation for addressing complex global challenges, 
+              from climate change to social inequality. This synergy between education and governance reform is essential for building a more equitable, sustainable, and prosperous future for all.</p>
       
 
           <div className="call-to-action">
