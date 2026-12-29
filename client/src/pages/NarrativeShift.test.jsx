@@ -1,41 +1,81 @@
-import { fireEvent, render, screen } from '@testing-library/react'
-import { expect, test } from 'vitest'
+import { fireEvent, render, screen, within } from '@testing-library/react'
+import { beforeEach, expect, test } from 'vitest'
 import * as articles from '../data/articles'
+import { FACTS } from '../data/narrativeFacts'
 import NarrativeShift from './NarrativeShift'
 
-const axisCount = () => screen.getAllByRole('option').length
+beforeEach(() => { render(<NarrativeShift />) })
 
-function openAxis(index) {
-  const select = screen.getByRole('combobox')
-  fireEvent.change(select, { target: { value: select.options[index].value } })
-}
-
+const slider = () => screen.getByRole('slider')
+const moveTo = value => fireEvent.change(slider(), { target: { value: String(value) } })
+const options = () => screen.getAllByRole('option')
+const openAxis = index => fireEvent.change(screen.getByRole('combobox'), { target: { value: options()[index].value } })
 const poles = () => [...document.querySelector('.slider-labels').children].map(label => label.textContent)
+const readout = () => document.querySelector('.position-label').textContent
+const factButtons = () => within(screen.getByRole('list', { name: /facts/i })).getAllByRole('button')
+const buttonFor = id => factButtons()[FACTS.findIndex(fact => fact.id === id)]
+const highlighted = () => [...document.querySelectorAll('mark')].map(mark => mark.textContent)
 
-function readoutAt(value) {
-  fireEvent.change(screen.getByRole('slider'), { target: { value: String(value) } })
-  return document.querySelector('.position-label').textContent
+const passagesAt = (set, position) => set.versions[position].paragraphs.flat()
+const stateOf = (passages, id) => {
+  if (passages.some(passage => passage.facts?.includes(id))) return 'told'
+  return passages.some(passage => passage.vague?.includes(id)) ? 'vague' : 'left out'
 }
 
-test('on every axis the readout names the pole the slider is nearest', () => {
-  render(<NarrativeShift />)
-  expect(axisCount()).toBeGreaterThan(0)
-  for (let axis = 0; axis < axisCount(); axis++) {
-    openAxis(axis)
-    const [left, , right] = poles()
-    expect(readoutAt(-5)).toContain(left)
-    expect(readoutAt(5)).toContain(right)
-  }
+test('the slider keeps its eleven positions and starts in the middle', () => {
+  expect(slider()).toHaveAttribute('min', '-5')
+  expect(slider()).toHaveAttribute('max', '5')
+  expect(slider()).toHaveAttribute('step', '1')
+  expect(slider()).toHaveValue('0')
 })
 
-test('every axis has all eleven positions, with no unfilled placeholders', () => {
-  const sets = Object.values(articles)
-  render(<NarrativeShift />)
-  expect(sets.length).toBe(axisCount())
-  for (const { versions } of sets) {
-    expect(Object.keys(versions).map(Number).sort((a, b) => a - b)).toEqual([-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5])
-    for (const { title, subtitle, paragraphs } of Object.values(versions)) {
-      expect([title, subtitle, ...paragraphs].join(' ')).not.toMatch(/\[[^\]]*\]/)
+test('on every axis the readout names the pole the slider is nearest', () => {
+  expect(options()).toHaveLength(Object.keys(articles).length)
+  options().forEach((_, axis) => {
+    openAxis(axis)
+    const [left, , right] = poles()
+    moveTo(-5)
+    expect(readout()).toContain(left)
+    moveTo(5)
+    expect(readout()).toContain(right)
+  })
+})
+
+test('the count and every fact match the version on screen, on every axis', () => {
+  Object.values(articles).forEach((set, axis) => {
+    openAxis(axis)
+    for (let position = -5; position <= 5; position++) {
+      moveTo(position)
+      const states = FACTS.map(({ id }) => stateOf(passagesAt(set, position), id))
+      expect(factButtons().map(button => button.dataset.state)).toEqual(states)
+      factButtons().forEach((button, i) => expect(button).toHaveAccessibleName(expect.stringContaining(states[i])))
+      const told = states.filter(state => state === 'told').length
+      expect(screen.getByRole('status')).toHaveTextContent(new RegExp(`\\b${told}\\b.*\\b${FACTS.length}\\b`))
     }
+  })
+})
+
+test('selecting a fact highlights its passages, follows the slider, and clears again', () => {
+  const set = articles.leftRightArticles
+  const passagesFor = position => passagesAt(set, position).filter(passage => passage.facts?.includes('taxCut')).map(passage => passage.text)
+  expect(highlighted()).toEqual([])
+
+  fireEvent.click(buttonFor('taxCut'))
+  expect(buttonFor('taxCut')).toHaveAttribute('aria-pressed', 'true')
+  for (const position of [0, -5, 5]) {
+    moveTo(position)
+    expect(passagesFor(position).length).toBeGreaterThan(0)
+    expect(highlighted()).toEqual(passagesFor(position))
   }
+
+  fireEvent.click(buttonFor('taxCut'))
+  expect(buttonFor('taxCut')).toHaveAttribute('aria-pressed', 'false')
+  expect(highlighted()).toEqual([])
+})
+
+test('a fact the version leaves out highlights nothing', () => {
+  moveTo(5)
+  fireEvent.click(buttonFor('cost'))
+  expect(buttonFor('cost').dataset.state).toBe('left out')
+  expect(highlighted()).toEqual([])
 })
