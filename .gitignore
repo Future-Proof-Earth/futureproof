@@ -37,6 +37,9 @@ Thumbs.db
 *.tgz
 *.swp
 
+# Specs are working documents, kept local
+docs/specs/
+
 # Ignore coverage reports
 coverage/
 client/coverage/
@@ -48,3 +51,6 @@ server/uploads/
 # Ignore package-lock and yarn lock if you want only one lockfile
 # package-lock.json
 yarn.lock 
+# Playwright output
+client/test-results/
+client/playwright-report/

@@ -22,7 +22,18 @@ This project consists of a React frontend (client) and an Express backend (serve
    ```bash
    yarn dev
    ```
+   npm works in place of yarn. On Debian-based systems `/usr/bin/yarn` may be `cmdtest`, an unrelated tool.
 4. The app will be available at the URL printed in the terminal (usually [http://localhost:5173](http://localhost:5173)).
+
+### Tests
+
+Run these from `client`:
+
+```bash
+npm test                          # unit and component tests
+npx playwright install chromium   # once, before the first browser run
+npm run test:e2e                  # browser tests, against a production build
+```
 
 ---
 
@@ -51,6 +62,8 @@ This project consists of a React frontend (client) and an Express backend (serve
 ## Project Structure
 
 - `client/` — React + Vite frontend
+  - `src/components/scroll/` — the scroll-driven scene component and shared SVG drawings
+  - `src/components/scenes/` — one scene per illustration: what each step shows, and where it sits on wide and phone screens
 - `server/` — Express backend API
 
 ---
