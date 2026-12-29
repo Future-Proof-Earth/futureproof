@@ -1,0 +1,151 @@
+/* App.css loads after this file, so shared classes need the page class to win. */
+.narrative-shift .ideology-container {
+    width: 100%;
+    max-width: 1100px;
+}
+
+.article-set {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.article-set .spectrum-select {
+    max-width: 100%;
+    margin-left: 0;
+}
+
+.narrative-shift .slider-container {
+    max-width: 800px;
+    margin: 2rem auto;
+}
+
+.fact-count {
+    margin-top: 0.5rem;
+    text-align: center;
+}
+
+.article-and-facts {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+    gap: 1.5rem;
+}
+
+.article-and-facts .article-container {
+    width: 100%;
+    margin: 0;
+}
+
+.article-text mark {
+    padding: 0.1em 0.2em;
+    border-radius: 4px;
+    background: white;
+    color: #2d1450;
+    font-weight: 400;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.article-text mark.is-vague {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    outline: 1px dashed white;
+}
+
+.fact-sheet-title {
+    font-size: 1.3rem;
+}
+
+.fact-sheet-hint {
+    margin: 0.25rem 0 0.75rem;
+}
+
+.fact-list {
+    display: grid;
+    gap: 0.4rem;
+    list-style: none;
+}
+
+.fact {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    font: inherit;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.fact-state {
+    flex: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.fact[data-state="told"] .fact-state::before {
+    content: "\2713\00a0" / "";
+}
+
+.fact[data-state="vague"] {
+    border-style: dashed;
+    background: transparent;
+}
+
+.fact[data-state="left out"] {
+    border-color: transparent;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.fact:hover {
+    border-color: white;
+}
+
+.fact:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
+}
+
+.fact[aria-pressed="true"] {
+    border-color: white;
+    background: white;
+    color: #2d1450;
+}
+
+@media screen and (max-width: 768px) {
+    .article-and-facts {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Keeps the slider and the count above the fixed footer when the page opens. */
+    .narrative-shift .demo-header {
+        margin: 0;
+        padding: 1rem 0;
+    }
+
+    .narrative-shift .slider-container {
+        margin: 1rem auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fact {
+        transition: none;
+    }
+}

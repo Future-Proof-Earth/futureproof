@@ -28,10 +28,11 @@ test('a fact can be selected from the keyboard and stays selected as the slider 
   await expect(facts(page).first()).toHaveAttribute('aria-pressed', 'true')
 })
 
-test('the count is on screen together with the slider', async ({ page }) => {
-  await page.getByRole('slider').scrollIntoViewIfNeeded()
-  await expect(page.getByRole('slider')).toBeInViewport()
-  await expect(page.getByRole('status')).toBeInViewport()
+test('the slider and the count are clear of the fixed footer when the page opens', async ({ page }) => {
+  const bottom = async locator => locator.evaluate(el => el.getBoundingClientRect().bottom)
+  const footer = await page.locator('.footer').evaluate(el => el.getBoundingClientRect().top)
+  expect(await bottom(page.getByRole('slider'))).toBeLessThan(footer)
+  expect(await bottom(page.getByRole('status'))).toBeLessThanOrEqual(footer)
 })
 
 test('the facts sit beside the article on wide screens and below it on phones', async ({ page }, { project }) => {
