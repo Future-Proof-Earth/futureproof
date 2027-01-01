@@ -15,8 +15,9 @@ const answer = (policy, name) => within(screen.getByRole('group', { name: POLICI
 const castVotes = (votes = MY_VOTES) => Object.entries(votes).forEach(([policy, name]) => fireEvent.click(answer(policy, name)))
 const party = name => screen.getByRole('radio', { name: new RegExp(name, 'i') })
 const positions = ({ name }) => within(screen.getByRole('list', { name: new RegExp(name, 'i') })).getAllByRole('listitem').map(item => item.textContent)
-const settings = () => within(screen.getByRole('group', { name: /like everyone else/i })).getAllByRole('radio')
-const choose = ratio => fireEvent.click(settings()[SETTINGS.indexOf(ratio)])
+const slider = () => screen.getByRole('slider')
+const choose = ratio => fireEvent.change(slider(), { target: { value: String(ratio) } })
+const summary = () => screen.getAllByRole('status')[0].textContent
 const expectVotes = votes => POLICIES.forEach((_, i) => expect(answer(i, votes[i] ?? 'Leave it')).toBeChecked())
 
 function goToResults({ votes = {}, pick = 'None of them' } = {}) {
@@ -104,9 +105,9 @@ test('changing the setting updates the results, the policies and the announcemen
   goToResults()
   const seen = SETTINGS.map(ratio => {
     choose(ratio)
-    expect(settings().map(radio => radio.checked)).toEqual(SETTINGS.map(setting => setting === ratio))
+    expect(slider()).toHaveValue(String(ratio))
     expectSummaryToMatchPolicies()
-    return [threeWays(), byPolicy(), screen.getByRole('status').textContent].map(part => JSON.stringify(part))
+    return [threeWays(), byPolicy(), summary()].map(part => JSON.stringify(part))
   })
   const [equal, twice] = [seen[0], seen.at(-1)]
   equal.forEach((part, i) => expect(twice[i]).not.toBe(part))
@@ -156,6 +157,27 @@ test('going back and trying another country keep every vote and the party', () =
   expectVotes(MY_VOTES)
   press(/next/i)
   expect(party(pick)).toBeChecked()
+})
+
+test('the crowd counts the visitor, and agrees with the policy table on every policy', () => {
+  const agreesWithTable = () => {
+    const shown = POLICIES.map(() => {
+      const name = screen.getByRole('heading', { name: /\?$/ }).textContent.replace('?', '')
+      const [everyone, voters] = ['everyone', 'voters'].map(block => {
+        const [yes, no] = document.querySelector(`[data-block="${block}"]`).textContent.match(/\d+/g).map(Number)
+        return yes > no ? 'Yes' : 'No'
+      })
+      const row = byPolicy()[POLICIES.indexOf(name)].map(resultOf)
+      expect([everyone, voters]).toEqual([row[0], row[3]])
+      press(/next policy/i)
+      return name
+    })
+    expect(new Set(shown).size).toBe(POLICIES.length)
+  }
+  goToResults({ votes: MY_VOTES })
+  agreesWithTable()
+  choose(2)
+  agreesWithTable()
 })
 
 test('focus moves to a new heading at each step', () => {

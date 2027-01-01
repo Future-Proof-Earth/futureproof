@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { AVERAGES, PARTIES, POLICIES } from '../data/tarrow'
-import { addVisitor, averageMatches, buildCountry, byEveryone, byParty, byThoseWhoCare, SETTINGS, VOTERS } from './electorate'
+import { addVisitor, averageMatches, buildCountry, byEveryone, byParty, byThoseWhoCare, buildPeople, SETTINGS, VOTERS, votersAt } from './electorate'
 
 const build = options => buildCountry({ parties: PARTIES, seed: 1, ratio: 1, ...options })
 const agreement = ({ wants, cares }, { positions }) => wants.filter((want, i) => cares[i] && want === positions[i]).length
@@ -21,6 +21,25 @@ test('the same seed and setting always give the same country, and another seed g
   expect(build()).toHaveLength(VOTERS)
   expect(build()).toEqual(build())
   expect(build({ seed: 2 })).not.toEqual(build())
+})
+
+const RATIOS = Array.from({ length: 21 }, (_, i) => 1 + i * 0.05)
+
+test('a keener side changes who votes, and never what anyone wants', () => {
+  const country = buildPeople({ parties: PARTIES, seed: 1 })
+  const at = RATIOS.map(ratio => votersAt(country, PARTIES, ratio))
+  at.forEach(voters => expect(voters.map(({ wants }) => wants)).toEqual(country.people.map(({ wants }) => wants)))
+  expect(at.at(-1).map(({ cares }) => cares)).not.toEqual(at[0].map(({ cares }) => cares))
+})
+
+test('as one side gets keener nobody on it stops voting, and nobody on the other side starts', () => {
+  const country = buildPeople({ parties: PARTIES, seed: 1 })
+  const wrongWay = RATIOS.slice(1).flatMap((ratio, step) => {
+    const [before, after] = [RATIOS[step], ratio].map(r => votersAt(country, PARTIES, r))
+    return after.flatMap(({ wants, cares }, person) => cares.filter((caring, i) =>
+      caring !== before[person].cares[i] && caring !== (wants[i] === country.keenerSide[i])))
+  })
+  expect(wrongWay).toEqual([])
 })
 
 test.each(SETTINGS)('at %s times, one side of every policy is that much more likely to vote', ratio => {
