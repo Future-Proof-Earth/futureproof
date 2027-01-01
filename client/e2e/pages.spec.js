@@ -16,6 +16,14 @@ for (const { path, title, description } of PAGES) {
       await expect(head('meta[property="og:title"]')).toHaveAttribute('content', title)
       await expect(head('meta[property="og:description"]')).toHaveAttribute('content', description)
       await expect(head('link[rel="canonical"]')).toHaveAttribute('href', SITE + path)
+
+      const image = await head('meta[property="og:image"]').getAttribute('content')
+      expect(image.startsWith(`${SITE}/`)).toBe(true)
+      const file = await request.get(new URL(image).pathname)
+      expect(file.headers()['content-type']).toBe('image/png')
+      const png = await file.body()
+      const size = ['width', 'height'].map(side => head(`meta[property="og:image:${side}"]`).getAttribute('content'))
+      expect((await Promise.all(size)).map(Number)).toEqual([png.readUInt32BE(16), png.readUInt32BE(20)])
     })
 
     test('opens the page from a direct link', async ({ page }) => {
@@ -31,4 +39,33 @@ test('the tab title follows links inside the site', async ({ page }) => {
   await page.goto(home.path)
   await page.locator(`a[href="${target.path}"]`).first().click()
   await expect(page).toHaveTitle(target.title)
+})
+
+// GitHub Pages answers an unknown address with 404.html. The preview server does not, so this stands in for it.
+test('an unknown address says so, keeps its address and leads home', async ({ page, request }) => {
+  const notFound = await (await request.get('/404.html')).text()
+  await page.route('**/no-such-page', route => route.fulfill({ status: 404, contentType: 'text/html', body: notFound }))
+  const response = await page.goto('/no-such-page')
+  expect(response.status()).toBe(404)
+  await expect(page.locator('#root h1')).toBeVisible()
+  expect(new URL(page.url()).pathname).toBe('/no-such-page')
+  expect(PAGES.map(({ title }) => title)).not.toContain(await page.title())
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0)
+
+  await page.locator('#root .main-container a[href="/"]').click()
+  await expect(page).toHaveTitle(PAGES.find(({ path }) => path === '/').title)
+})
+
+test('the waitlist form links to the privacy notice', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('.waitlist a').click()
+  await expect(page).toHaveURL('/privacy')
+  await expect(page.locator('#root h1')).toBeVisible()
+})
+
+test('the footer covers none of the last lines of the privacy page', async ({ page }) => {
+  await page.goto('/privacy')
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  const [last, footer] = await Promise.all(['.content-section p >> nth=-1', '.footer'].map(s => page.locator(s).boundingBox()))
+  expect(last.y + last.height).toBeLessThanOrEqual(footer.y)
 })

@@ -1,5 +1,12 @@
 export const SITE = 'https://future-proof.earth'
 
+export const SHARE_IMAGE = {
+  path: '/share.png',
+  width: 1200,
+  height: 630,
+  alt: 'Futureproof: a branching map of questions, with one path through it lit up.',
+}
+
 // Each page gets its own HTML file at build time, so direct links return 200 on GitHub Pages.
 export const PAGES = [
   {
@@ -27,4 +34,11 @@ export const PAGES = [
     title: 'Decision Explorer | Futureproof',
     description: 'Navigate the complexity behind major policy decisions. Uncover the interconnected factors that shape our choices.',
   },
+  {
+    path: '/privacy',
+    title: 'Privacy and company details | Futureproof',
+    description: 'Who runs Futureproof, what happens to your email address if you join the waitlist, and how to have it removed.',
+  },
 ]
+
+export const NOT_FOUND_TITLE = 'Page not found | Futureproof'

@@ -1,4 +1,4 @@
-import { PAGES, SITE } from './src/pages.js'
+import { NOT_FOUND_TITLE, PAGES, SHARE_IMAGE, SITE } from './src/pages.js'
 
 const headFor = ({ path, title, description }) => [
   { tag: 'meta', attrs: { name: 'description', content: description } },
@@ -8,15 +8,19 @@ const headFor = ({ path, title, description }) => [
   { tag: 'meta', attrs: { property: 'og:title', content: title } },
   { tag: 'meta', attrs: { property: 'og:description', content: description } },
   { tag: 'meta', attrs: { property: 'og:url', content: SITE + path } },
-  { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary' } },
+  { tag: 'meta', attrs: { property: 'og:image', content: SITE + SHARE_IMAGE.path } },
+  { tag: 'meta', attrs: { property: 'og:image:width', content: `${SHARE_IMAGE.width}` } },
+  { tag: 'meta', attrs: { property: 'og:image:height', content: `${SHARE_IMAGE.height}` } },
+  { tag: 'meta', attrs: { property: 'og:image:alt', content: SHARE_IMAGE.alt } },
+  { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
 ]
 
 const escape = text => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
-const render = (html, page) => {
-  const tags = headFor(page).map(({ tag, attrs }) =>
+const render = (html, title, head = []) => {
+  const tags = head.map(({ tag, attrs }) =>
     `    <${tag} ${Object.entries(attrs).map(([key, value]) => `${key}="${escape(value)}"`).join(' ')} />`)
-  return html.replace(/<title>.*?<\/title>/, () => `<title>${escape(page.title)}</title>\n${tags.join('\n')}`)
+  return html.replace(/<title>.*?<\/title>/, () => [`<title>${escape(title)}</title>`, ...tags].join('\n'))
 }
 
 // GitHub Pages serves /vision from vision.html, without a redirect.
@@ -31,10 +35,12 @@ export default function pageHtml() {
       const built = bundle['index.html'].source
       for (const page of PAGES) {
         const fileName = fileFor(page.path)
-        const source = render(built, page)
+        const source = render(built, page.title, headFor(page))
         if (bundle[fileName]) bundle[fileName].source = source
         else this.emitFile({ type: 'asset', fileName, source })
       }
+      // GitHub Pages serves this for any address without a file, and keeps the 404 status.
+      this.emitFile({ type: 'asset', fileName: '404.html', source: render(built, NOT_FOUND_TITLE) })
     },
   }
 }
