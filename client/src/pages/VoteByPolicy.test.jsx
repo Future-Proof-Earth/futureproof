@@ -161,13 +161,14 @@ test('going back and trying another country keep every vote and the party', () =
 
 test('the crowd counts the visitor, and agrees with the policy table on every policy', () => {
   const agreesWithTable = () => {
+    const rows = byPolicy().map(cells => cells.map(resultOf))
     const shown = POLICIES.map(() => {
       const name = screen.getByRole('heading', { name: /\?$/ }).textContent.replace('?', '')
       const [everyone, voters] = ['everyone', 'voters'].map(block => {
         const [yes, no] = document.querySelector(`[data-block="${block}"]`).textContent.match(/\d+/g).map(Number)
         return yes > no ? 'Yes' : 'No'
       })
-      const row = byPolicy()[POLICIES.indexOf(name)].map(resultOf)
+      const row = rows[POLICIES.indexOf(name)]
       expect([everyone, voters]).toEqual([row[0], row[3]])
       press(/next policy/i)
       return name

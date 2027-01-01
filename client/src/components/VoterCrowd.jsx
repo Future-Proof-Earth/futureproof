@@ -6,6 +6,7 @@ import '../styles/crowd.css'
 const COLOURS = { yes: '#ffe08a', no: '#9df3ff' }
 const TRAVEL_MS = 450
 const VISITOR_RADIUS = 5
+const FAINT = 0.38
 
 const Counts = ({ block, title, sides }) => (
   <p className="crowd-counts" data-block={block}>
@@ -18,7 +19,7 @@ function verdict(wanted, decided) {
   return wanted === decided ? `${winner}, as most people want` : `${winner}, but most people want ${yesNo(wanted).toLowerCase()}`
 }
 
-function draw(context, { places, radius, height }, dots, progress, width) {
+function draw(context, { places, radius, height }, dots, progress, width, faintness) {
   const dot = ([x, y], size = radius) => {
     context.beginPath()
     context.arc(x, y, size, 0, Math.PI * 2)
@@ -31,7 +32,7 @@ function draw(context, { places, radius, height }, dots, progress, width) {
   }
   places.forEach((place, i) => {
     context.fillStyle = dots[i].yes ? COLOURS.yes : COLOURS.no
-    context.globalAlpha = dots[i].votes ? 1 : 0.38
+    context.globalAlpha = dots[i].votes ? 1 : faintness
     dot(place.home)
     const now = travelling(place, i)
     context.globalAlpha = 1
@@ -53,26 +54,30 @@ function draw(context, { places, radius, height }, dots, progress, width) {
  * Everyone in a country on one policy, and below them the ones who vote on it.
  *
  * @param {{ country: import('../utils/electorate').Country, policy: number, ratio: number,
- *   visitorVote?: boolean|null, showVoters?: boolean }} props
+ *   visitorVote?: boolean|null, showVoters?: boolean, showVerdict?: boolean, fit?: boolean }} props
+ *   With `fit` the picture shrinks to the height its container leaves it, instead of setting that height.
  */
-function VoterCrowd({ country, policy, ratio, visitorVote = null, showVoters = true }) {
+function VoterCrowd({ country, policy, ratio, visitorVote = null, showVoters = true, showVerdict = showVoters, fit = false }) {
   const canvas = useRef(null)
   const travelled = useRef({ key: null, progress: [] })
-  const [width, setWidth] = useState(0)
+  const [[width, maxHeight], setRoom] = useState([0, Infinity])
   const crowd = useMemo(() => crowdFor(country, policy, ratio, visitorVote), [country, policy, ratio, visitorVote])
   const dots = useMemo(() => (showVoters ? crowd.dots : crowd.dots.map(dot => ({ ...dot, votes: false }))), [crowd, showVoters])
 
   useEffect(() => {
-    const observer = new ResizeObserver(([entry]) => setWidth(Math.floor(entry.contentRect.width)))
+    const observer = new ResizeObserver(([{ contentRect }]) => {
+      const room = [Math.floor(contentRect.width), fit ? Math.floor(contentRect.height) : Infinity]
+      setRoom(old => (old.every((size, i) => size === room[i]) ? old : room))
+    })
     observer.observe(canvas.current.parentElement)
     return () => observer.disconnect()
-  }, [])
+  }, [fit])
 
   // A new country or policy is a new crowd, so everyone starts from home again.
   useEffect(() => {
     const context = canvas.current.getContext('2d')
     if (!context || width === 0) return
-    const layout = layoutCrowd(dots, width)
+    const layout = layoutCrowd(dots, width, maxHeight)
     const density = window.devicePixelRatio || 1
     canvas.current.width = width * density
     canvas.current.height = layout.height * density
@@ -90,12 +95,12 @@ function VoterCrowd({ country, policy, ratio, visitorVote = null, showVoters = t
       const moved = still ? 1 : Math.max(0, now - last) / TRAVEL_MS
       last = now
       dots.forEach(({ votes }, i) => { progress[i] = Math.min(1, Math.max(0, progress[i] + (votes ? moved : -moved))) })
-      draw(context, layout, dots, progress, width)
+      draw(context, layout, dots, progress, width, showVoters ? FAINT : 1)
       if (dots.some(({ votes }, i) => progress[i] !== (votes ? 1 : 0))) frame = requestAnimationFrame(step)
     }
     step(last)
     return () => cancelAnimationFrame(frame)
-  }, [country, policy, visitorVote, dots, width])
+  }, [country, policy, visitorVote, dots, showVoters, width, maxHeight])
 
   return (
     <div className="crowd">
@@ -103,9 +108,11 @@ function VoterCrowd({ country, policy, ratio, visitorVote = null, showVoters = t
       <div className="crowd-picture">
         <canvas ref={canvas} role="img" aria-label="One dot for each person. Yes is on the left and no is on the right. The people who vote are also gathered below." />
       </div>
-      {showVoters && <Counts block="voters" title="The ones who vote" sides={crowd.voting} />}
-      <p className="crowd-verdict" role="status" data-against={showVoters && crowd.wanted !== crowd.decided}>
-        {showVoters && verdict(crowd.wanted, crowd.decided)}
+      {showVoters
+        ? <Counts block="voters" title="The ones who vote" sides={crowd.voting} />
+        : <p className="crowd-counts" aria-hidden="true"><strong>&nbsp;</strong></p>}
+      <p className="crowd-verdict" role="status" data-against={showVerdict && crowd.wanted !== crowd.decided}>
+        {showVerdict && verdict(crowd.wanted, crowd.decided)}
       </p>
     </div>
   )

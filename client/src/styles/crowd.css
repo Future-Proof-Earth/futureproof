@@ -95,25 +95,102 @@
     font-weight: 700;
 }
 
-/* Two lines on a phone, so the slider stays still as the sentence changes length. */
 .keenness p {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 3em;
+    min-height: 1.5em;
     line-height: 1.5;
 }
 
-.keenness input {
+/* App.css loads after this file, so its range style needs beating. The margins leave room for the handle. */
+.keenness input[type="range"] {
     display: block;
-    width: 100%;
-    height: 44px;
-    accent-color: white;
+    margin: 0.9rem 0;
     cursor: pointer;
+}
+
+.keenness input[type="range"]:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 8px;
 }
 
 .keenness-ends {
     display: flex;
     justify-content: space-between;
     font-size: 0.9rem;
+}
+
+/* In a scene the crowd takes whatever height the words and the slider leave. */
+.crowd-stage {
+    display: flex;
+    flex-direction: column;
+    max-width: 760px;
+    height: 100%;
+    margin: 0 auto;
+}
+
+.crowd-stage .crowd {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.crowd-stage .crowd-picture {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.crowd-stage-slider {
+    flex: none;
+    height: 8.5rem;
+}
+
+.crowd-stage .keenness {
+    margin-top: 0.5rem;
+}
+
+@media screen and (max-width: 768px) {
+    /* Two lines, so the slider stays still as the sentence changes length. */
+    .policy-crowd .keenness p {
+        min-height: 3em;
+    }
+
+    .crowd-stage {
+        height: var(--drawing);
+        padding: 0 1.25rem;
+    }
+
+    .crowd-stage .crowd-counts {
+        margin: 0.25rem 0 0.2rem;
+    }
+
+    .crowd-stage .crowd-verdict {
+        min-height: 2.4rem;
+        margin-top: 0.3rem;
+        padding: 0.25rem;
+    }
+
+    .crowd-stage-slider {
+        height: 5.5rem;
+    }
+
+    .crowd-stage .keenness {
+        margin-top: 0.3rem;
+    }
+
+    .crowd-stage .keenness label,
+    .crowd-stage .keenness-ends {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .crowd-stage .keenness p {
+        font-size: 0.9rem;
+    }
 }

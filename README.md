@@ -71,6 +71,7 @@ npm run test:e2e                  # browser tests, against a production build
   - `src/data/tarrow.js` — the invented country in Vote by Policy: its policies, its parties and the stored averages. After changing a policy position, run the unit tests and copy the averages they report
   - `src/utils/electorate.js` — the Vote by Policy model: how voters are made and how each way of deciding counts them. The results text in `CountryResults.jsx` depends on which way wins, and a unit test fails if that changes
   - `src/utils/crowd.js` and `src/components/VoterCrowd.jsx` — the crowd of dots: who stands where, and the drawing. A change in keenness must only change who votes, never what anyone wants
+  - `src/components/scenes/crowdSteps.js` — the crowd's story in the composition article. Its captions make claims about one invented country, and a unit test checks them
 - `server/` — Express backend API
 
 ---

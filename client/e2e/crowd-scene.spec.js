@@ -35,6 +35,30 @@ test('the picture stays still and everything fits at every step', async ({ page 
   expect(new Set(places.map(String)).size).toBe(1)
 })
 
+test('the slider\'s handle covers none of its words', async ({ page }) => {
+  await scrollTo(page, 'tips')
+  const gap = await scene(page).getByRole('slider').evaluate(input => {
+    const { top, height } = input.getBoundingClientRect()
+    const handle = 20
+    return top + height / 2 - handle / 2 - input.parentElement.querySelector('p').getBoundingClientRect().bottom
+  })
+  expect(gap).toBeGreaterThanOrEqual(0)
+})
+
+test('nobody is dimmed until some people step forward to vote', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const faint = () => scene(page).locator('canvas').evaluate(canvas => {
+    const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height)
+    const alphas = {}
+    for (let i = 3; i < data.length; i += 4) if (data[i]) alphas[data[i]] = (alphas[data[i]] ?? 0) + 1
+    return alphas[97] ?? 0
+  })
+  await scrollTo(page, 'everyone')
+  const before = await faint()
+  await scrollTo(page, 'care')
+  expect(await faint()).toBeGreaterThan(before + 1000)
+})
+
 test('the slider follows the story, can be moved at the end, and the story takes it back', async ({ page }) => {
   const slider = scene(page).getByRole('slider')
   await scrollTo(page, 'fair')

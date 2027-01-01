@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import ContentSection from '../components/ContentSection'
+import CrowdScene from '../components/scenes/CrowdScene'
 import PoliciesScene from '../components/scenes/PoliciesScene'
 
 function Composition() {
@@ -28,6 +29,8 @@ function Composition() {
       </div>
 
       <PoliciesScene />
+
+      <CrowdScene />
 
       <div className="main-container is-continued">
         <ContentSection>

@@ -36,11 +36,15 @@ export function tippingPolicy(country) {
  * Each dot's place among everyone (`home`) and among the voters (`booth`).
  * Booths fill outwards from the middle in order of roll, so people join and leave at the edge.
  */
-export function layoutCrowd(dots, width) {
+export function layoutCrowd(dots, width, maxHeight = Infinity) {
   const rows = width < NARROW ? ROWS.narrow : ROWS.wide
   const { yes, no } = count(dots)
   const middle = width / 2
-  const spacing = Math.min(MAX_SPACING, (middle - MIDDLE) / Math.ceil(Math.max(yes, no) / rows.home))
+  const spacing = Math.min(
+    MAX_SPACING,
+    (middle - MIDDLE) / Math.ceil(Math.max(yes, no) / rows.home),
+    (maxHeight - GAP) / (rows.home + rows.booth),
+  )
   const boothTop = spacing * rows.home + GAP
 
   const placer = (perColumn, top) => {
