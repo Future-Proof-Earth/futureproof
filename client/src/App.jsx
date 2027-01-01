@@ -6,6 +6,7 @@ import DecisionExplorer from './pages/DecisionExplorer'
 import Vision from './pages/Vision'
 import FutureProofingGovernance from './pages/FutureProofingGovernance'
 import Privacy from './pages/Privacy'
+import NotFound from './pages/NotFound'
 import Footer from './components/Footer'
 import ScrollToTop from './utils/ScrollToTop';
 import PageTitle from './utils/PageTitle'
@@ -24,6 +25,7 @@ function App() {
         <Route path="/vision" element={<Vision />} />
         <Route path="/future-proofing-governance" element={<FutureProofingGovernance />} />
         <Route path="/privacy" element={<Privacy />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
     </Router>

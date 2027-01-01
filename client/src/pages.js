@@ -33,3 +33,5 @@ export const PAGES = [
     description: 'Who runs Futureproof, what happens to your email address if you join the waitlist, and how to have it removed.',
   },
 ]
+
+export const NOT_FOUND_TITLE = 'Page not found | Futureproof'
