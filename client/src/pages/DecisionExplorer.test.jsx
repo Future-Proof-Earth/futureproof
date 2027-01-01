@@ -58,7 +58,7 @@ test('the map lights exactly the opened questions, names them, and going back ke
   expect(counts()).toEqual([path.length, total])
   expect([...dots('opened')].map(dot => dot.dataset.question)).toEqual(path.map(question => question.text))
   expect(within(screen.getByRole('list', { name: /opened/i })).getAllByRole('listitem').map(item => item.textContent)).toEqual(path.map(question => question.text))
-  expect(screen.getByRole('link')).toHaveAttribute('href', '/future-proofing-governance')
+  expect(screen.getByRole('link')).toHaveAttribute('href', '/vote-by-policy')
 
   fireEvent.click(screen.getByRole('button', { name: /back to the questions/i }))
   expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(path.at(-1).text)

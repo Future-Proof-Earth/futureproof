@@ -1,0 +1,120 @@
+import { expect, test } from '@playwright/test'
+import { overflowing } from './overflowing.js'
+
+const open = async page => {
+  await page.goto('/vote-by-policy')
+  await page.evaluate(() => document.fonts.ready.then(() => undefined))
+}
+const button = (page, name) => page.getByRole('button', { name })
+const settings = page => page.getByRole('group', { name: /like everyone else/i }).getByRole('radio')
+
+async function goToResults(page) {
+  await button(page, /next/i).click()
+  await page.getByRole('radio', { name: /none of them/i }).check()
+  await button(page, /see what happens/i).click()
+}
+
+async function tabTo(page, target) {
+  for (let i = 0; i < 60; i++) {
+    if (await target.evaluate(el => el === document.activeElement)) return
+    await page.keyboard.press('Tab')
+  }
+  throw new Error('The Tab key never reached the control')
+}
+
+const expectHeadingInView = async page => {
+  await expect(page.getByRole('heading', { level: 2 })).toBeFocused()
+  await expect.poll(() => page.evaluate(() => {
+    const { top, bottom } = document.querySelector('h2').getBoundingClientRect()
+    const edge = selector => document.querySelector(selector).getBoundingClientRect()
+    return top >= edge('.nav-container').bottom && bottom <= edge('.footer').top
+  })).toBe(true)
+}
+
+test('the whole demo works with only the keyboard', async ({ page }) => {
+  await open(page)
+  const firstPolicy = page.getByRole('group').first()
+  await tabTo(page, firstPolicy.getByRole('radio', { name: 'Leave it' }))
+  await page.keyboard.press('ArrowUp')
+  await expect(firstPolicy.getByRole('radio', { name: 'No', exact: true })).toBeChecked()
+  await tabTo(page, button(page, /next/i))
+  await page.keyboard.press('Enter')
+
+  await expectHeadingInView(page)
+  await tabTo(page, page.getByRole('radio').first())
+  await page.keyboard.press('Space')
+  await tabTo(page, button(page, /see what happens/i))
+  await page.keyboard.press('Enter')
+
+  await expectHeadingInView(page)
+  const chosen = page.getByRole('group', { name: /like everyone else/i }).locator('input:checked')
+  const before = await chosen.getAttribute('value')
+  await tabTo(page, chosen)
+  await page.keyboard.press('ArrowDown')
+  await expect(chosen).not.toHaveAttribute('value', before)
+  await tabTo(page, button(page, /another country/i))
+  await page.keyboard.press('Enter')
+  await tabTo(page, button(page, /change my votes/i))
+  await page.keyboard.press('Enter')
+
+  await expectHeadingInView(page)
+  await expect(firstPolicy.getByRole('radio', { name: 'No', exact: true })).toBeChecked()
+})
+
+test('nothing overflows sideways at any step or setting', async ({ page }) => {
+  await open(page)
+  await expect(page.getByRole('heading', { level: 2 })).toBeVisible()
+  expect(await overflowing(page)).toEqual([])
+  for (const policy of await page.getByRole('group').all()) await policy.getByRole('radio', { name: 'Yes' }).check()
+  await button(page, /next/i).click()
+  await expect(button(page, /see what happens/i)).toBeVisible()
+  expect(await overflowing(page)).toEqual([])
+  await page.getByRole('radio').first().check()
+  await button(page, /see what happens/i).click()
+  await expect(settings(page)).toHaveCount(4)
+  for (const setting of await settings(page).all()) {
+    await setting.check()
+    expect(await overflowing(page)).toEqual([])
+  }
+})
+
+test('the navigation fits with this demo in it, and clears the page title', async ({ page }) => {
+  await open(page)
+  await expect(page.locator('.nav-container a[href="/vote-by-policy"]')).toBeVisible()
+  const width = page.viewportSize().width
+  const links = await Promise.all((await page.locator('.nav-container a').all()).map(link => link.boundingBox()))
+  for (const { x, width: linkWidth } of links) {
+    expect(x).toBeGreaterThanOrEqual(0)
+    expect(x + linkWidth).toBeLessThanOrEqual(width)
+  }
+  const [nav, title] = await Promise.all(['.nav-container', 'h1'].map(selector => page.locator(selector).boundingBox()))
+  expect(title.y).toBeGreaterThanOrEqual(nav.y + nav.height)
+})
+
+test('the home page leads to this demo', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('.main-container a[href="/vote-by-policy"]').click()
+  await expect(page.locator('h1')).toBeVisible()
+  await expect(page).toHaveURL('/vote-by-policy')
+})
+
+test('a changed setting shows its results within 100ms', async ({ page }, { project }) => {
+  test.skip(project.name === 'phone', 'The limit is for a desktop browser')
+  await open(page)
+  await goToResults(page)
+  await settings(page).first().check()
+  const times = await settings(page).evaluateAll(async radios => {
+    const status = () => document.querySelector('[role="status"]').textContent
+    const taken = []
+    for (const radio of [radios.at(-1), radios[0], radios.at(-1), radios[0], radios.at(-1)]) {
+      const before = status()
+      const start = performance.now()
+      radio.click()
+      while (status() === before && performance.now() - start < 2000) await new Promise(requestAnimationFrame)
+      await new Promise(requestAnimationFrame)
+      taken.push(performance.now() - start)
+    }
+    return taken
+  })
+  expect(times.sort((a, b) => a - b)[2]).toBeLessThan(100)
+})
