@@ -1,4 +1,4 @@
-import { NOT_FOUND_TITLE, PAGES, SITE } from './src/pages.js'
+import { NOT_FOUND_TITLE, PAGES, SHARE_IMAGE, SITE } from './src/pages.js'
 
 const headFor = ({ path, title, description }) => [
   { tag: 'meta', attrs: { name: 'description', content: description } },
@@ -8,7 +8,11 @@ const headFor = ({ path, title, description }) => [
   { tag: 'meta', attrs: { property: 'og:title', content: title } },
   { tag: 'meta', attrs: { property: 'og:description', content: description } },
   { tag: 'meta', attrs: { property: 'og:url', content: SITE + path } },
-  { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary' } },
+  { tag: 'meta', attrs: { property: 'og:image', content: SITE + SHARE_IMAGE.path } },
+  { tag: 'meta', attrs: { property: 'og:image:width', content: `${SHARE_IMAGE.width}` } },
+  { tag: 'meta', attrs: { property: 'og:image:height', content: `${SHARE_IMAGE.height}` } },
+  { tag: 'meta', attrs: { property: 'og:image:alt', content: SHARE_IMAGE.alt } },
+  { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
 ]
 
 const escape = text => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')

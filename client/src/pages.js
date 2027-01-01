@@ -1,5 +1,12 @@
 export const SITE = 'https://future-proof.earth'
 
+export const SHARE_IMAGE = {
+  path: '/share.png',
+  width: 1200,
+  height: 630,
+  alt: 'Futureproof: a branching map of questions, with one path through it lit up.',
+}
+
 // Each page gets its own HTML file at build time, so direct links return 200 on GitHub Pages.
 export const PAGES = [
   {
