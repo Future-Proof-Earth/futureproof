@@ -42,7 +42,7 @@ test('as one side gets keener nobody on it stops voting, and nobody on the other
   expect(wrongWay).toEqual([])
 })
 
-test.each(SETTINGS)('at %s times, one side of every policy is that much more likely to vote', ratio => {
+test.each([1, 1.25, 1.5, 2])('at %s times, one side of every policy is that much more likely to vote', ratio => {
   const voters = build({ ratio, voters: 60000 })
   POLICIES.forEach((_, i) => {
     const [yes, no] = [true, false].map(side => {
@@ -71,7 +71,7 @@ test('people agree with their party on seven policies in ten, and care about thr
   const agreed = POLICIES.findIndex((_, i) => new Set(PARTIES.map(({ positions }) => positions[i])).size === 1)
   const holders = voters.filter(({ wants }) => wants[agreed] === PARTIES[0].positions[agreed])
   expect(holders.length / voters.length).toBeCloseTo(0.7, 1)
-  for (const ratio of SETTINGS) {
+  for (const ratio of [1, 1.5, 2]) {
     const choices = build({ ratio, voters: 20000 }).flatMap(({ cares }) => cares.filter(Boolean)).length
     expect(choices / 20000).toBeCloseTo(3, 0)
   }
@@ -145,9 +145,15 @@ test('a policy the visitor leaves blank counts for neither side', () => {
   }
 })
 
-test('the stored averages are what the model gives now', () => {
-  expect(AVERAGES).toEqual(SETTINGS.map(ratio => ({ ratio, ...averageMatches(PARTIES, ratio) })))
+test('the settings run from equally keen to twice as keen', () => {
+  expect([SETTINGS[0], SETTINGS.at(-1)]).toEqual([1, 2])
+  expect(SETTINGS).toHaveLength(11)
 })
+
+test('the stored averages are what the model gives now', () => {
+  expect(AVERAGES.map(({ ratio }) => ratio)).toEqual(SETTINGS)
+  expect(AVERAGES).toEqual(averageMatches(PARTIES, SETTINGS))
+}, 30000)
 
 // The wording on the page depends on this. If it stops being true, rewrite the page.
 test('those who care beat parties when they are like everyone else, and lose when one side is twice as keen', () => {

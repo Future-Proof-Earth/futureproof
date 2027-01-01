@@ -17,7 +17,7 @@ async function goToResults(page) {
 }
 
 async function tabTo(page, target) {
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 25; i++) {
     if (await target.evaluate(el => el === document.activeElement)) return
     await page.keyboard.press('Tab')
   }
@@ -57,6 +57,12 @@ test('the whole demo works with only the keyboard', async ({ page }) => {
   await tabTo(page, slider(page))
   await page.keyboard.press('ArrowRight')
   await expect(slider(page)).not.toHaveValue('1')
+  const tile = page.getByRole('group', { name: /care/i }).locator('input:checked')
+  await tabTo(page, tile)
+  const shown = await policy.textContent()
+  await page.keyboard.press('ArrowRight')
+  await expect(policy).not.toHaveText(shown)
+  await expect(tile).toBeFocused()
   await tabTo(page, button(page, /another country/i))
   await page.keyboard.press('Enter')
   await tabTo(page, button(page, /change my votes/i))
@@ -89,7 +95,8 @@ test('no table heading or result runs into the next column', async ({ page }) =>
   await open(page)
   await goToResults(page)
   await slider(page).fill('2')
-  const cells = page.locator('th, td')
+  await page.getByText('See every result').click()
+  const cells = page.locator('details th, details td')
   expect(await cells.count()).toBeGreaterThan(0)
   expect(await cells.evaluateAll(all => all.filter(el => el.scrollWidth > el.clientWidth).map(el => el.textContent))).toEqual([])
 })
@@ -189,4 +196,40 @@ test('the visitor can find their own white dot, among everyone and among the vot
   await goToResults(page)
   await expect(page.locator('canvas')).toHaveAttribute('style', /height/)
   expect(await whiteDots()).toBe(0)
+})
+
+test('tiles are big enough to tap, line up in columns, and show a mismatch without colour', async ({ page }) => {
+  await open(page)
+  await goToResults(page)
+  await slider(page).fill('2')
+  const rows = await page.locator('.tile-row').evaluateAll(all => all.map(row => [...row.querySelectorAll('.tile')].map(tile => {
+    const { x, width, height } = tile.getBoundingClientRect()
+    return { x: Math.round(x), width, height, mark: tile.textContent.trim(), against: /against/.test(tile.querySelector('input').ariaLabel) }
+  })))
+  expect(rows).toHaveLength(3)
+  const tiles = rows.flat()
+  expect(tiles.filter(({ width, height }) => width < 24 || height < 24)).toEqual([])
+  expect(rows[1].map(({ x }) => x)).toEqual(rows[0].map(({ x }) => x))
+  expect(tiles.some(({ against }) => against)).toBe(true)
+  const marks = against => new Set(tiles.filter(tile => tile.against === against).map(({ mark }) => mark))
+  expect([...marks(true)].filter(mark => marks(false).has(mark))).toEqual([])
+})
+
+test('the chart keeps its words readable, inside and apart', async ({ page }) => {
+  await open(page)
+  await goToResults(page)
+  for (const ratio of RATIOS) {
+    await slider(page).fill(ratio)
+    const problems = await page.locator('.breaking-point svg').evaluate(svg => {
+      const view = svg.getBoundingClientRect()
+      const words = [...svg.querySelectorAll('text')].map(el => ({ text: el.textContent, box: el.getBoundingClientRect(), size: parseFloat(getComputedStyle(el).fontSize) * el.getScreenCTM().a }))
+      if (words.length < 4) return ['no words']
+      return words.flatMap(({ text, box, size }, i) => [
+        ...(size < 12 ? [`${size}px ${text}`] : []),
+        ...(box.left < view.left - 1 || box.right > view.right + 1 || box.top < view.top - 1 || box.bottom > view.bottom + 1 ? [`outside ${text}`] : []),
+        ...words.slice(i + 1).filter(({ box: other }) => Math.min(box.right, other.right) - Math.max(box.left, other.left) > 1 && Math.min(box.bottom, other.bottom) - Math.max(box.top, other.top) > 2).map(({ text: other }) => `${text} over ${other}`),
+      ])
+    })
+    expect(problems, ratio).toEqual([])
+  }
 })

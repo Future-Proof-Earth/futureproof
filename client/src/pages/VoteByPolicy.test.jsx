@@ -25,24 +25,41 @@ function goToResults({ votes = {}, pick = 'None of them' } = {}) {
   press(/next/i)
   fireEvent.click(party(pick))
   press(/see what happens/i)
+  openTable()
 }
+
+// The full table is folded away, so open it before reading it.
+const openTable = () => { document.querySelector('details').open = true }
 
 // Every table's cells as text, without its row and column headings.
 const table = name => within(screen.getByRole('table', { name })).getAllByRole('row')
   .map(row => within(row).queryAllByRole('cell').map(cell => cell.textContent)).filter(cells => cells.length > 0)
 const byPolicy = () => table(/every policy/i)
-const threeWays = () => table(/three ways/i)
 const averages = () => table(/every setting/i)
+const WAYS = [/party/i, /everyone/i, /care/i]
+const rowOf = way => screen.getByRole('group', { name: WAYS[way] })
+const tiles = way => within(rowOf(way)).getAllByRole('radio')
+const tileNames = () => WAYS.map((_, way) => tiles(way).map(tile => tile.getAttribute('aria-label')))
 const resultOf = cell => cell.match(/^(Yes|No)/)[0]
 const firstNumber = cell => Number(cell.match(/\d+/)[0])
 
-// What the policy table shows, counted up, must be what the summary claims.
-function expectSummaryToMatchPolicies() {
+// The tiles, the count beside them and the folded table must all tell the same story.
+function expectResultsToAgree() {
   const rows = byPolicy().map(cells => cells.map(resultOf))
   expect(rows).toHaveLength(POLICIES.length)
-  const matches = [1, 2, 3].map(way => rows.filter(row => row[way] === row[0]).length)
-  expect(threeWays()[0].map(firstNumber)).toEqual(matches)
-  expect(matches[1]).toBe(POLICIES.length)
+  WAYS.forEach((_, way) => {
+    const matches = rows.filter(row => row[way + 1] === row[0]).length
+    expect(firstNumber(rowOf(way).textContent)).toBe(matches)
+    expect(tiles(way)).toHaveLength(POLICIES.length)
+    tiles(way).forEach((tile, i) => {
+      const name = tile.getAttribute('aria-label')
+      expect(name).toContain(POLICIES[i])
+      expect(name).toMatch(rows[i][way + 1] === 'Yes' ? /: yes\b/i : /: no\b/i)
+      if (rows[i][way + 1] === rows[i][0]) expect(name).not.toMatch(/against/i)
+      else expect(name).toMatch(/against/i)
+    })
+  })
+  expect(firstNumber(rowOf(1).textContent)).toBe(POLICIES.length)
 }
 
 const expectNothingBroken = () => {
@@ -87,8 +104,9 @@ test('someone with no votes and no party still gets whole results', () => {
   expectNothingBroken()
   fireEvent.click(party('None of them'))
   press(/see what happens/i)
-  expectSummaryToMatchPolicies()
-  expect(screen.queryByRole('row', { name: /your votes/i })).toBeNull()
+  openTable()
+  expectResultsToAgree()
+  WAYS.forEach((_, way) => expect(rowOf(way)).not.toHaveTextContent(/of your/i))
   expectNothingBroken()
 })
 
@@ -96,7 +114,7 @@ test('the summary counts how many of the visitor\'s votes went their way', () =>
   goToResults({ votes: MY_VOTES, pick: PARTIES[1].name })
   const rows = byPolicy().map(cells => cells.map(resultOf))
   const went = [1, 2, 3].map(way => Object.entries(MY_VOTES).filter(([i, vote]) => rows[i][way] === vote).length)
-  const mine = within(screen.getByRole('row', { name: /your votes/i })).getAllByRole('cell').map(cell => firstNumber(cell.textContent))
+  const mine = WAYS.map((_, way) => Number(rowOf(way).textContent.match(/(\d+) of your 3/)[1]))
   expect(mine).toEqual(went)
   expectNothingBroken()
 })
@@ -106,8 +124,8 @@ test('changing the setting updates the results, the policies and the announcemen
   const seen = SETTINGS.map(ratio => {
     choose(ratio)
     expect(slider()).toHaveValue(String(ratio))
-    expectSummaryToMatchPolicies()
-    return [threeWays(), byPolicy(), summary()].map(part => JSON.stringify(part))
+    expectResultsToAgree()
+    return [tileNames(), byPolicy(), summary()].map(part => JSON.stringify(part))
   })
   const [equal, twice] = [seen[0], seen.at(-1)]
   equal.forEach((part, i) => expect(twice[i]).not.toBe(part))
@@ -121,17 +139,36 @@ test('a result that goes against most people says so in words', () => {
   for (const { cell, differs } of results) expect(cell !== resultOf(cell)).toBe(differs)
 })
 
-test('every setting\'s averages, and what the model leaves out, show without touching the control', () => {
+test('choosing a tile shows that policy in the crowd, and the arrows move the tiles', () => {
   goToResults()
+  const shown = () => screen.getByRole('heading', { name: /\?$/ }).textContent.replace('?', '')
+  const chosen = way => tiles(way).findIndex(tile => tile.checked)
+  for (const [way, policy] of [[0, 8], [2, 3]]) {
+    fireEvent.click(tiles(way)[policy])
+    expect(shown()).toBe(POLICIES[policy])
+    expect(WAYS.map((_, i) => chosen(i))).toEqual([policy, policy, policy])
+  }
+  press(/next policy/i)
+  expect(chosen(0)).toBe(4)
+  press(/another country/i)
+  expect(chosen(0)).toBe(POLICIES.indexOf(shown()))
+})
+
+test('where it breaks, and what the model leaves out, show without touching the slider', () => {
+  goToResults()
+  const marker = () => document.querySelector('.breaking-marker').getAttribute('transform')
   const shown = averages()
-  expect(shown).toHaveLength(SETTINGS.length)
+  expect(shown).toHaveLength(AVERAGES.length)
   shown.forEach((cells, i) => {
     expect(cells.join(' ')).toContain(AVERAGES[i].party.toFixed(1))
     expect(cells.join(' ')).toContain(AVERAGES[i].caring.toFixed(1))
   })
+  const before = marker()
   choose(2)
   expect(averages()).toEqual(shown)
+  expect(marker()).not.toBe(before)
   expect(screen.getByRole('heading', { name: /leaves out/i })).toBeVisible()
+  expect(screen.getAllByRole('table')).toHaveLength(2)
 })
 
 test('going back and trying another country keep every vote and the party', () => {
@@ -144,19 +181,25 @@ test('going back and trying another country keep every vote and the party', () =
   press(/next/i)
   expect(party(pick)).toBeChecked()
   press(/see what happens/i)
+  openTable()
+  choose(1.4)
 
   const countries = new Set([JSON.stringify(byPolicy())])
   for (let i = 0; i < 5; i++) {
     press(/another country/i)
-    expectSummaryToMatchPolicies()
+    expectResultsToAgree()
     countries.add(JSON.stringify(byPolicy()))
   }
   expect(countries.size).toBeGreaterThan(1)
+
+  expect(slider()).toHaveValue('1.4')
 
   press(/change my votes/i)
   expectVotes(MY_VOTES)
   press(/next/i)
   expect(party(pick)).toBeChecked()
+  press(/see what happens/i)
+  expect(slider()).toHaveValue('1.4')
 })
 
 test('the crowd counts the visitor, and agrees with the policy table on every policy', () => {
