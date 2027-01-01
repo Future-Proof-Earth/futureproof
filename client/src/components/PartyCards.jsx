@@ -26,7 +26,7 @@ function PartyCards({ votes, choice, onChoose, onBack, onNext }) {
                 const agrees = votes[i] === positions[i]
                 return (
                   <li key={policy}>
-                    {policy}: <strong>{yesNo(positions[i])}</strong>
+                    <span className="position">{policy} <strong data-position={yesNo(positions[i])}>{yesNo(positions[i])}</strong></span>
                     {votes[i] !== null && (
                       <span className="verdict" data-agrees={agrees}> {agrees ? 'agrees' : 'disagrees'} with you</span>
                     )}

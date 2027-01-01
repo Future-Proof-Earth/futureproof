@@ -1,8 +1,9 @@
 export const VOTERS = 1000
 export const LOYALTY = 0.7
 export const CARE = 1 / 3
-export const SETTINGS = [1, 1.25, 1.5, 2]
-const COUNTRIES_PER_AVERAGE = 200
+/** How many times as likely one side is to vote: 1, 1.1, and so on to 2. */
+export const SETTINGS = Array.from({ length: 11 }, (_, i) => 1 + i / 10)
+export const COUNTRIES_PER_AVERAGE = 200
 
 /**
  * @typedef {Object} Person     fixed, so a change in keenness only changes who votes
@@ -101,14 +102,17 @@ export function byParty(voters, parties) {
 
 export const countMatches = (results, wanted) => results.filter((result, i) => result === wanted[i]).length
 
-/** How many results match what most people want, averaged over many countries without a visitor. */
-export function averageMatches(parties, ratio) {
-  const totals = { party: 0, caring: 0 }
+/** How many results match what most people want at each ratio, averaged over many countries without a visitor. */
+export function averageMatches(parties, ratios) {
+  const totals = ratios.map(() => ({ party: 0, caring: 0 }))
   for (let seed = 1; seed <= COUNTRIES_PER_AVERAGE; seed++) {
-    const voters = buildCountry({ parties, seed, ratio })
-    const wanted = byEveryone(voters)
-    totals.party += countMatches(byParty(voters, parties).results, wanted)
-    totals.caring += countMatches(byThoseWhoCare(voters), wanted)
+    const country = buildPeople({ parties, seed })
+    const wanted = byEveryone(country.people)
+    ratios.forEach((ratio, i) => {
+      const voters = votersAt(country, parties, ratio)
+      totals[i].party += countMatches(byParty(voters, parties).results, wanted)
+      totals[i].caring += countMatches(byThoseWhoCare(voters), wanted)
+    })
   }
-  return { party: totals.party / COUNTRIES_PER_AVERAGE, caring: totals.caring / COUNTRIES_PER_AVERAGE }
+  return totals.map(({ party, caring }, i) => ({ ratio: ratios[i], party: party / COUNTRIES_PER_AVERAGE, caring: caring / COUNTRIES_PER_AVERAGE }))
 }

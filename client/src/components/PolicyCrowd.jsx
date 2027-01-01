@@ -1,12 +1,9 @@
-import { useState } from 'react'
 import { POLICIES } from '../data/tarrow'
-import { tippingPolicy } from '../utils/crowd'
 import KeennessSlider from './KeennessSlider'
 import VoterCrowd from './VoterCrowd'
 
-function PolicyCrowd({ country, votes, ratio, onRatio }) {
-  const [policy, setPolicy] = useState(() => tippingPolicy(country))
-  const move = by => setPolicy((policy + by + POLICIES.length) % POLICIES.length)
+function PolicyCrowd({ country, votes, policy, onPolicy, ratio, onRatio }) {
+  const move = by => onPolicy((policy + by + POLICIES.length) % POLICIES.length)
 
   return (
     <div className="policy-crowd">

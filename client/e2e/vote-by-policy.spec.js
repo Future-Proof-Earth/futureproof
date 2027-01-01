@@ -218,13 +218,15 @@ test('tiles are big enough to tap, line up in columns, and show a mismatch witho
 test('the chart keeps its words readable, inside and apart', async ({ page }) => {
   await open(page)
   await goToResults(page)
-  for (const ratio of RATIOS) {
+  for (const ratio of ['1', '1.05', '1.1', '1.25', '1.4', '1.5', '1.75', '1.9', '2']) {
     await slider(page).fill(ratio)
     const problems = await page.locator('.breaking-point svg').evaluate(svg => {
       const view = svg.getBoundingClientRect()
       const words = [...svg.querySelectorAll('text')].map(el => ({ text: el.textContent, box: el.getBoundingClientRect(), size: parseFloat(getComputedStyle(el).fontSize) * el.getScreenCTM().a }))
       if (words.length < 4) return ['no words']
+      const marker = svg.querySelector('.breaking-marker').getBoundingClientRect()
       return words.flatMap(({ text, box, size }, i) => [
+        ...(marker.right > box.left && marker.left < box.right && marker.top < box.bottom - 2 && marker.bottom > box.top + 2 ? [`marker over ${text}`] : []),
         ...(size < 12 ? [`${size}px ${text}`] : []),
         ...(box.left < view.left - 1 || box.right > view.right + 1 || box.top < view.top - 1 || box.bottom > view.bottom + 1 ? [`outside ${text}`] : []),
         ...words.slice(i + 1).filter(({ box: other }) => Math.min(box.right, other.right) - Math.max(box.left, other.left) > 1 && Math.min(box.bottom, other.bottom) - Math.max(box.top, other.top) > 2).map(({ text: other }) => `${text} over ${other}`),

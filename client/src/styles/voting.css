@@ -107,6 +107,28 @@
     border-top: 1px solid rgba(255, 255, 255, 0.25);
 }
 
+.position {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.position strong {
+    flex: none;
+    width: 2.6rem;
+    border: 1px solid white;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.position strong[data-position="Yes"] {
+    background: white;
+    color: #5a2a7a;
+}
+
 .verdict {
     display: block;
     font-size: 0.85rem;
@@ -130,7 +152,7 @@
 
 .results-table caption,
 .vote-by-policy h3 {
-    margin: 1rem 0 0.5rem;
+    margin: 2rem 0 0.5rem;
     font-size: 1.2rem;
     font-weight: 700;
     text-align: left;
@@ -151,6 +173,126 @@
 
 .results-table tbody th {
     font-weight: 400;
+}
+
+.tile-row {
+    margin-top: 1.5rem;
+}
+
+.tile-row h4 {
+    font-size: 1.05rem;
+}
+
+.tile-row p {
+    margin: 0.2rem 0 0.5rem;
+    line-height: 1.4;
+}
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 0.4rem;
+}
+
+.tile {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 2.75rem;
+    border: 2px solid white;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tile[data-matches="true"] {
+    background: white;
+    color: #5a2a7a;
+}
+
+.tile input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* The chosen policy, in all three rows */
+.tile:has(:checked)::after {
+    position: absolute;
+    right: 15%;
+    bottom: -0.45rem;
+    left: 15%;
+    height: 3px;
+    border-radius: 2px;
+    background: #ffe08a;
+    content: "";
+}
+
+.tile:has(:focus-visible) {
+    outline: 3px solid #ffe08a;
+    outline-offset: 2px;
+}
+
+.breaking-point figcaption {
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+}
+
+.breaking-point svg {
+    display: block;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.breaking-point text {
+    fill: white;
+}
+
+.breaking-point .visually-hidden table {
+    white-space: normal;
+}
+
+.chart-grid,
+.chart-party,
+.chart-caring,
+.breaking-marker {
+    fill: none;
+    stroke: white;
+}
+
+.chart-grid {
+    stroke: rgba(255, 255, 255, 0.25);
+}
+
+.chart-party {
+    stroke-width: 2.5;
+    stroke-dasharray: 6 5;
+}
+
+.chart-caring {
+    stroke-width: 4;
+    stroke-linejoin: round;
+}
+
+.breaking-marker {
+    stroke: #ffe08a;
+    stroke-width: 2.5;
+}
+
+.every-result {
+    margin-top: 2rem;
+}
+
+.every-result summary {
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.every-result summary:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
 }
 
 .differs {
@@ -177,6 +319,10 @@
 }
 
 @media screen and (max-width: 768px) {
+    .tiles {
+        gap: 0.25rem;
+    }
+
     .vote-by-policy .demo-header {
         margin: 0 0 1rem;
         padding: 0;
@@ -190,25 +336,21 @@
         grid-template-columns: 1fr;
     }
 
-    .results-table {
-        font-size: 0.85rem;
-    }
-
     .results-table th,
     .results-table td {
         padding-right: 0.15rem;
         padding-left: 0.15rem;
     }
 
-    .policy-table {
+    .results-table {
         font-size: 0.75rem;
     }
 
-    .policy-table th:first-child {
+    .results-table th:first-child {
         width: 26%;
     }
 
-    .policy-table thead th {
+    .results-table thead th {
         font-size: 0.7rem;
     }
 
