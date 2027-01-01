@@ -21,7 +21,7 @@ test('the introduction leads to all three articles and holds no presentation its
 })
 
 test.each([
-  ['composition', Composition, ['policies'], ['/vote-by-policy', '/continuous-integration-and-delivery']],
+  ['composition', Composition, ['policies', 'crowd'], ['/vote-by-policy', '/continuous-integration-and-delivery']],
   ['continuous integration and delivery', ContinuousDelivery, ['continuous'], ['/data-driven-decisions']],
   ['data driven decisions', DataDriven, ['data-driven'], ['/future-proofing-governance']],
 ])('the %s article has its own presentation and leads on', (_, Page, scenes, links) => {

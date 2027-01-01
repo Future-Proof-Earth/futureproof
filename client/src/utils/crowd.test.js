@@ -54,3 +54,12 @@ test('the crowd opens on a policy that goes wrong as one side gets keener', () =
     expect([agrees(1), agrees(2)]).toEqual([true, false])
   }
 })
+
+test('a short space makes a smaller crowd that still fits it', () => {
+  const { dots } = crowdFor(country, 0, 2)
+  for (const width of [300, 800]) {
+    const { height } = layoutCrowd(dots, width, 180)
+    expect(height).toBeLessThanOrEqual(180)
+    expect(height).toBeGreaterThan(150)
+  }
+})

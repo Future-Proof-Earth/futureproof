@@ -1,10 +1,11 @@
 import { expect, test } from '@playwright/test'
 
 
-const PAGES = { policies: '/composition-over-inheritance', continuous: '/continuous-integration-and-delivery', 'data-driven': '/data-driven-decisions' }
+const PAGES = { policies: '/composition-over-inheritance', crowd: '/composition-over-inheritance', continuous: '/continuous-integration-and-delivery', 'data-driven': '/data-driven-decisions' }
 
 const SCENES = {
   policies: ['intro', 'parties', 'fit', 'closest', 'agree', 'care', 'forced', 'slim', 'imagine', 'choose', 'mine', 'everyone', 'winners', 'society'],
+  crowd: ['everyone', 'care', 'fair', 'keener', 'tips', 'yours'],
   continuous: ['intro', 'release', 'events', 'updates', 'votes', 'partyA', 'partyB', 'partyAgain', 'slow', 'modular', 'agile'],
   'data-driven': ['intro', 'claims', 'visible', 'network', 'research', 'business', 'politician', 'broadcast', 'data', 'direct', 'method', 'loop'],
 }
@@ -13,6 +14,8 @@ const SCENES = {
 const fontsReady = page => page.evaluate(() => document.fonts.ready.then(() => undefined))
 for (const [name, STEPS] of Object.entries(SCENES)) test.describe(name, () => {
   const SCENE = `[data-scene="${name}"]`
+  const DRAWING = `${SCENE} .scene-stage > *`
+  const isCrowd = name === 'crowd'
 
   const open = async page => {
     await page.goto(PAGES[name])
@@ -60,11 +63,11 @@ for (const [name, STEPS] of Object.entries(SCENES)) test.describe(name, () => {
     for (const id of STEPS) {
       await scrollToStep(page, id)
       await expect(scene(page)).toHaveAttribute('data-step', id)
-      const box = await page.evaluate(selector => {
+      const box = await page.evaluate(drawing => {
         const rect = s => document.querySelector(s).getBoundingClientRect()
-        const svg = rect(`${selector} svg`)
+        const svg = rect(drawing)
         return { top: svg.top, bottom: svg.bottom, nav: rect('.nav-container').bottom, footer: rect('.footer').top }
-      }, SCENE)
+      }, DRAWING)
       expect(box.top, id).toBeGreaterThanOrEqual(box.nav - 1)
       expect(box.bottom, id).toBeLessThanOrEqual(box.footer + 1)
     }
@@ -75,17 +78,18 @@ for (const [name, STEPS] of Object.entries(SCENES)) test.describe(name, () => {
     for (const id of STEPS) {
       await scrollToStep(page, id)
       await expect(scene(page)).toHaveAttribute('data-step', id)
-      const box = await page.evaluate(([selector, stepId]) => {
+      const box = await page.evaluate(([selector, drawing, stepId]) => {
         const rect = s => document.querySelector(s).getBoundingClientRect()
         const text = rect(`${selector} [data-caption="${stepId}"] .scene-caption`)
-        return { top: text.top, bottom: text.bottom, svg: rect(`${selector} svg`).bottom, nav: rect('.nav-container').bottom, footer: rect('.footer').top }
-      }, [SCENE, id])
+        return { top: text.top, bottom: text.bottom, svg: rect(drawing).bottom, nav: rect('.nav-container').bottom, footer: rect('.footer').top }
+      }, [SCENE, DRAWING, id])
       expect(box.top, id).toBeGreaterThanOrEqual(info.project.name === 'phone' ? box.svg - 1 : box.nav)
       expect(box.bottom, id).toBeLessThanOrEqual(box.footer + 1)
     }
   })
 
   test('keeps all drawing text inside, at 12px or more, and never overlapping', async ({ page }) => {
+    test.skip(isCrowd, 'The crowd has no text in its drawing. Its own test is below')
     // Without movement the drawing settles at once, so nothing is measured mid-transition.
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await open(page)
@@ -127,12 +131,12 @@ for (const [name, STEPS] of Object.entries(SCENES)) test.describe(name, () => {
     await page.keyboard.press('End')
     await page.waitForFunction(() => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1)
     await expect(scene(page)).toHaveAttribute('data-step', STEPS.at(-1))
-    await scrollToStep(page, STEPS[8])
-    await expect(scene(page)).toHaveAttribute('data-step', STEPS[8])
+    await scrollToStep(page, STEPS.at(-3))
+    await expect(scene(page)).toHaveAttribute('data-step', STEPS.at(-3))
     await page.reload()
     await fontsReady(page)
-    await scrollToStep(page, STEPS[6])
-    await expect(scene(page)).toHaveAttribute('data-step', STEPS[6])
+    await scrollToStep(page, STEPS.at(-4))
+    await expect(scene(page)).toHaveAttribute('data-step', STEPS.at(-4))
   })
 
   test('never scrolls sideways', async ({ page }) => {
@@ -161,10 +165,15 @@ for (const [name, STEPS] of Object.entries(SCENES)) test.describe(name, () => {
   test('lets Tab move past the scene', async ({ page }) => {
     await open(page)
     await scrollToStep(page, STEPS[3])
-    await expect(scene(page).locator('a, button, input, [tabindex]')).toHaveCount(0)
+    if (!isCrowd) await expect(scene(page).locator('a, button, input, [tabindex]')).toHaveCount(0)
     await page.locator(`${SCENE} ~ * a`).first().focus()
+    const where = () => page.evaluate(selector => (document.activeElement === document.body ? 'lost' : document.activeElement.closest(selector) ? 'inside' : 'outside'), SCENE)
     await page.keyboard.press('Shift+Tab')
-    expect(await page.evaluate(() => document.activeElement.tagName)).toBe('A')
+    if (isCrowd) {
+      expect(await where()).toBe('inside')
+      await page.keyboard.press('Shift+Tab')
+    }
+    expect(await where()).toBe('outside')
   })
 
   test('logs no errors', async ({ page }) => {

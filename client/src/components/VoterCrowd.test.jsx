@@ -48,3 +48,9 @@ test('the slider says which side is keener and by how much', () => {
   rerender(<KeennessSlider ratio={1} keenerSide onChange={() => {}} />)
   expect(said()).not.toMatch(/\d/)
 })
+
+test('can hold back the result while people are still turning up', () => {
+  show({ ratio: 2, showVerdict: false })
+  expect(numbers('voters')).toHaveLength(2)
+  expect(screen.getByRole('status')).toBeEmptyDOMElement()
+})
