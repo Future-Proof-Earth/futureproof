@@ -6,7 +6,7 @@ const ChangingText = () => {
     'Rumour',
     'Bias',
     'Lie',
-    'Deceipt',
+    'Deceit',
     'Cheat',
     'Fraud',
     'Scam',

@@ -12,7 +12,7 @@ export const PAGES = [
   {
     path: '/',
     title: 'Futureproof',
-    description: 'Futureproof is building tools to strip away bias and reveal the true complexity behind seemingly simple choices in an effort to improve how we live in society.',
+    description: 'Futureproof is building tools to expose bias and show the complexity behind seemingly simple choices in an effort to improve how we live in society.',
   },
   {
     path: '/future-proofing-governance',

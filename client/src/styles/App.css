@@ -260,18 +260,9 @@ body {
 
 /* Article & Opinions Page stuff */
 
-.article ul {
-    margin-left: 10%;
-    font-size: 1.1rem;
-    line-height: 1.6;
-    font-weight: 300;
-}
-
-.article ol {
-    margin-left: 10%;
-    font-size: 1.1rem;
-    line-height: 1.6;
-    font-weight: 300;
+.content-section ul,
+.content-section ol {
+    padding-left: 2rem;
 }
   
 .article iframe {
