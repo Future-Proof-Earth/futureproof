@@ -7,6 +7,7 @@ const Navbar = () => {
       <div className="nav-demo-container">
         <Link to="/narrative-shift" className="nav-demo-button">Narrative Shift</Link>
         <Link to="/decision-explorer" className="nav-demo-button">Decision Explorer</Link>
+        <Link to="/vote-by-policy" className="nav-demo-button">Vote by Policy</Link>
       </div>
     </nav>
   )

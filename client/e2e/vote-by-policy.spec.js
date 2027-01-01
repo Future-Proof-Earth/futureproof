@@ -78,6 +78,15 @@ test('nothing overflows sideways at any step or setting', async ({ page }) => {
   }
 })
 
+test('no table heading or result runs into the next column', async ({ page }) => {
+  await open(page)
+  await goToResults(page)
+  await settings(page).last().check()
+  const cells = page.locator('th, td')
+  expect(await cells.count()).toBeGreaterThan(0)
+  expect(await cells.evaluateAll(all => all.filter(el => el.scrollWidth > el.clientWidth).map(el => el.textContent))).toEqual([])
+})
+
 test('the navigation fits with this demo in it, and clears the page title', async ({ page }) => {
   await open(page)
   await expect(page.locator('.nav-container a[href="/vote-by-policy"]')).toBeVisible()

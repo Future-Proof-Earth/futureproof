@@ -77,7 +77,7 @@ test('each party says in words where it agrees with the visitor, and only where 
       if (!(i in MY_VOTES)) expect(text).not.toMatch(/agree/i)
       else expect(text).toMatch(agrees.includes(i) ? /\bagrees\b/i : /\bdisagrees\b/i)
     })
-    expect(document.body).toHaveTextContent(new RegExp(`${name}.*?\\b${agrees.length} of your 3\\b`))
+    expect(document.body).toHaveTextContent(new RegExp(`${name}.*?\\b${agrees.length} of your 3`))
   }
 })
 

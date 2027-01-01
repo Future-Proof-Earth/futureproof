@@ -44,6 +44,11 @@ function Home() {
               description="Follow the questions behind a single vote, and see how far down they go before you feel ready to decide."
               link="/decision-explorer"
             />
+            <DemoItem
+              title="Vote by Policy"
+              description="Vote only on what you care about in an invented country, and see when that works better than choosing a party, and when it doesn&apos;t."
+              link="/vote-by-policy"
+            />
           </div>
         </div>
       </ContentSection>

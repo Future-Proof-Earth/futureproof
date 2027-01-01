@@ -1,0 +1,227 @@
+/* App.css loads after this file, so shared classes need the page class to win. */
+.vote-by-policy .demo-header {
+    margin: 2rem 0;
+}
+
+.vote-by-policy .question-current {
+    scroll-margin-top: 7rem;
+}
+
+.vote-by-policy fieldset {
+    min-width: 0;
+    border: 0;
+}
+
+.vote-by-policy .question-count,
+.results-note {
+    margin: 0 0 1rem;
+    line-height: 1.5;
+}
+
+.policy-votes {
+    margin-bottom: 1.5rem;
+}
+
+.policy-vote {
+    margin-bottom: 1.5rem;
+}
+
+.policy-vote legend,
+.keenness legend {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.choice {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.choice:has(:checked) {
+    background: white;
+    color: #5a2a7a;
+    font-weight: 700;
+}
+
+.vote-by-policy input {
+    accent-color: #5a2a7a;
+}
+
+.party-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.party-cards legend {
+    margin-bottom: 1rem;
+}
+
+.party-card {
+    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 10px;
+}
+
+.party-card:has(:checked) {
+    outline: 2px solid white;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.party-none {
+    grid-column: 1 / -1;
+}
+
+.party-pick {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.party-card p {
+    margin-top: 0.5rem;
+}
+
+.party-card ul {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    list-style: none;
+}
+
+.party-card li {
+    padding: 0.4rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.verdict {
+    display: block;
+    font-size: 0.85rem;
+}
+
+.verdict[data-agrees="true"] {
+    font-weight: 700;
+}
+
+.vote-by-policy .vote-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.results-table {
+    width: 100%;
+    margin: 1.5rem 0 1rem;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.results-table caption,
+.vote-by-policy h3 {
+    margin: 1rem 0 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-align: left;
+}
+
+.results-table th,
+.results-table td {
+    padding: 0.5rem 0.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    text-align: left;
+    vertical-align: top;
+}
+
+.results-table th:first-child {
+    width: 32%;
+    padding-left: 0;
+}
+
+.results-table tbody th {
+    font-weight: 400;
+}
+
+.differs {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.differs span {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+
+.keenness {
+    margin: 2rem 0;
+}
+
+.keenness p {
+    margin-bottom: 0.75rem;
+}
+
+.vote-by-policy input:focus-visible,
+.vote-by-policy button:focus-visible,
+.vote-by-policy a:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+.choice:has(:focus-visible) {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+@media screen and (max-width: 768px) {
+    .vote-by-policy .demo-header {
+        margin: 0 0 1rem;
+        padding: 0;
+    }
+
+    .vote-by-policy .question-current {
+        scroll-margin-top: 8rem;
+    }
+
+    .party-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .results-table {
+        font-size: 0.85rem;
+    }
+
+    .results-table th,
+    .results-table td {
+        padding-right: 0.15rem;
+        padding-left: 0.15rem;
+    }
+
+    .policy-table {
+        font-size: 0.75rem;
+    }
+
+    .policy-table th:first-child {
+        width: 26%;
+    }
+
+    .policy-table thead th {
+        font-size: 0.7rem;
+    }
+
+    .differs span {
+        font-size: 0.7rem;
+    }
+}
