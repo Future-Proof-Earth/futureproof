@@ -40,6 +40,11 @@ export const PAGES = [
     description: 'We envision a society where everyone thrives through better organisation, mutual support, and the ethical use of technology.',
   },
   {
+    path: '/tools',
+    title: 'Tools | Futureproof',
+    description: 'Small interactive tools for spotting bias, seeing how much sits behind a decision, and trying a different way to vote.',
+  },
+  {
     path: '/narrative-shift',
     title: 'Narrative Shift | Futureproof',
     description: 'Explore how the same facts can be shaped into different narratives across multiple political dimensions.',

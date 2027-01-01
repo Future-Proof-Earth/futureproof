@@ -1,0 +1,110 @@
+.home .content-section {
+    width: 100%;
+    margin: 0 0 3rem;
+}
+
+.home .tagline + .content-section {
+    margin-top: 4rem;
+}
+
+.content-section .problems {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.problems li {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 15px;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.problems strong {
+    font-size: 1.15rem;
+}
+
+.problems a {
+    color: white;
+}
+
+/* Not a .content-section, whose paragraph styles would reach into the crowd. */
+.home-crowd {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 0 3rem;
+    padding: 2rem;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    text-align: center;
+}
+
+.home-crowd h2 {
+    margin-bottom: 1rem;
+    font-size: 2rem;
+}
+
+.home-crowd h2 + p {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.home-crowd .article-links {
+    margin-top: 1.5rem;
+}
+
+.demo-items {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.demo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    text-align: left;
+}
+
+.content-section .demo-item p {
+    margin: 0.25rem 0 0;
+}
+
+.demo-item .link-button {
+    flex: none;
+}
+
+@media screen and (max-width: 768px) {
+    .home-crowd h2 {
+        font-size: 1.5rem;
+    }
+
+    .demo-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .content-section .problems {
+        grid-template-columns: 1fr;
+    }
+
+    .home-crowd {
+        padding: 1.25rem;
+    }
+
+    .home-crowd .keenness p {
+        min-height: 3em;
+    }
+}

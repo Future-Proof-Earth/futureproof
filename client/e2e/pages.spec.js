@@ -122,3 +122,10 @@ test('the crowd on the home page fits on screen with its slider, and answers to 
   await page.keyboard.press('End')
   await expect(verdict).toHaveAttribute('data-against', 'true')
 })
+
+test('demo descriptions have room to be read on any screen', async ({ page }) => {
+  await page.goto('/tools')
+  const shares = await page.locator('.demo-item').evaluateAll(all => all.map(item => item.querySelector('p').offsetWidth / item.offsetWidth))
+  expect(shares).toHaveLength(3)
+  expect(Math.min(...shares)).toBeGreaterThan(0.6)
+})

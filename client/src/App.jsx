@@ -4,6 +4,7 @@ import Home from './pages/Home'
 import NarrativeShift from './pages/NarrativeShift'
 import DecisionExplorer from './pages/DecisionExplorer'
 import VoteByPolicy from './pages/VoteByPolicy'
+import Tools from './pages/Tools'
 import Vision from './pages/Vision'
 import FutureProofingGovernance from './pages/FutureProofingGovernance'
 import Composition from './pages/Composition'
@@ -27,6 +28,7 @@ function App() {
         <Route path="/narrative-shift" element={<NarrativeShift />} />
         <Route path="/decision-explorer" element={<DecisionExplorer />} />
         <Route path="/vote-by-policy" element={<VoteByPolicy />} />
+        <Route path="/tools" element={<Tools />} />
         <Route path="/vision" element={<Vision />} />
         <Route path="/future-proofing-governance" element={<FutureProofingGovernance />} />
         <Route path="/composition-over-inheritance" element={<Composition />} />
