@@ -85,12 +85,6 @@ function Home() {
       </ContentSection>
 
       <ContentSection>
-        <h2>What we haven&apos;t solved</h2>
-        <p><strong>Lobbying.</strong> Voting on single policies gives people with money a new place to spend it.</p>
-        <p><strong>Keen is not the same as informed.</strong> The people who care most about a policy may not know the most about it.</p>
-      </ContentSection>
-
-      <ContentSection>
         <h2>Join in</h2>
         <p style={{ textAlign: 'center' }}><strong>Understanding reality shouldn't be a privilege - it should be our shared foundation.</strong></p>
         <form action="https://formspree.io/f/mqaajbwj" method="POST" className="signup-form">

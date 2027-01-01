@@ -15,9 +15,9 @@ test('each problem leads to the reform that answers it, in the same order', () =
   expect(linksIn(screen.getByRole('list', { name: /problem/i }))).toEqual(REFORMS)
 })
 
-test('the page runs from the problem to the idea, the crowd, what it asks, what is unsolved, and joining in', () => {
+test('the page runs from the problem to the idea, the crowd, what it asks, and joining in', () => {
   show(Home)
-  const order = [/problem/i, /idea/i, /try/i, /asks/i, /haven.t solved/i, /join/i]
+  const order = [/problem/i, /idea/i, /try/i, /asks/i, /join/i]
   const headings = screen.getAllByRole('heading', { level: 2 }).map(heading => heading.textContent)
   expect(headings).toHaveLength(order.length)
   headings.forEach((heading, i) => expect(heading).toMatch(order[i]))
