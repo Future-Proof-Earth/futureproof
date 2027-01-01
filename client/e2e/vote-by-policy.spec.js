@@ -101,9 +101,9 @@ test('no table heading or result runs into the next column', async ({ page }) =>
   expect(await cells.evaluateAll(all => all.filter(el => el.scrollWidth > el.clientWidth).map(el => el.textContent))).toEqual([])
 })
 
-test('the navigation fits with this demo in it, and clears the page title', async ({ page }) => {
+test('the navigation fits, and clears the page title', async ({ page }) => {
   await open(page)
-  await expect(page.locator('.nav-container a[href="/vote-by-policy"]')).toBeVisible()
+  await expect(page.locator('.nav-container a[href="/tools"]')).toBeVisible()
   const width = page.viewportSize().width
   const links = await Promise.all((await page.locator('.nav-container a').all()).map(link => link.boundingBox()))
   for (const { x, width: linkWidth } of links) {
@@ -114,8 +114,8 @@ test('the navigation fits with this demo in it, and clears the page title', asyn
   expect(title.y).toBeGreaterThanOrEqual(nav.y + nav.height)
 })
 
-test('the home page leads to this demo', async ({ page }) => {
-  await page.goto('/')
+test('the tools page leads to this demo', async ({ page }) => {
+  await page.goto('/tools')
   await page.locator('.main-container a[href="/vote-by-policy"]').click()
   await expect(page.locator('h1')).toBeVisible()
   await expect(page).toHaveURL('/vote-by-policy')

@@ -79,7 +79,7 @@ test('the vision page indents its list, so the markers sit inside the text colum
   for (const item of items) expect((await item.boundingBox()).x).toBeGreaterThanOrEqual(column.x + markerRoom)
 })
 
-for (const path of ['/', '/future-proofing-governance']) {
+for (const path of ['/', '/tools', '/future-proofing-governance']) {
   test(`${path} has nothing wider than a phone`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 })
     await page.goto(path)
@@ -93,4 +93,32 @@ test('the loop on the introduction can be followed by keyboard to an article', a
   await page.locator('.reform-loop a').nth(1).focus()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL('/composition-over-inheritance')
+})
+
+test('every page is two steps or fewer from the menu', async ({ page }) => {
+  const pathsIn = selector => page.locator(selector).evaluateAll(all => all.map(link => new URL(link.href)).filter(({ origin }) => origin === location.origin).map(({ pathname }) => pathname))
+  await page.goto('/tools')
+  const menu = await pathsIn('.nav-container a')
+  const reached = new Set([...menu, ...await pathsIn('.footer a')])
+  for (const path of menu) {
+    await page.goto(path)
+    await expect(page.locator('#root h1, #root h2').first()).toBeVisible()
+    for (const next of await pathsIn('.main-container a')) reached.add(next)
+  }
+  expect(PAGES.map(({ path }) => path).filter(path => !reached.has(path))).toEqual([])
+})
+
+test('the crowd on the home page fits on screen with its slider, and answers to the keyboard', async ({ page }) => {
+  await page.goto('/')
+  await page.evaluate(() => document.fonts.ready.then(() => undefined))
+  const verdict = page.locator('.crowd-verdict')
+  await expect(page.locator('canvas')).toHaveAttribute('style', /height/)
+  const room = await page.evaluate(() => {
+    const edge = selector => document.querySelector(selector).getBoundingClientRect()
+    return edge('.footer').top - edge('.nav-container').bottom - (edge('input[type="range"]').bottom - edge('.crowd').top)
+  })
+  expect(room).toBeGreaterThanOrEqual(0)
+  await page.getByRole('slider').focus()
+  await page.keyboard.press('End')
+  await expect(verdict).toHaveAttribute('data-against', 'true')
 })
