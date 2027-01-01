@@ -69,3 +69,14 @@ test('the footer covers none of the last lines of the privacy page', async ({ pa
   const [last, footer] = await Promise.all(['.content-section p >> nth=-1', '.footer'].map(s => page.locator(s).boundingBox()))
   expect(last.y + last.height).toBeLessThanOrEqual(footer.y)
 })
+
+for (const path of ['/vision', '/future-proofing-governance']) {
+  test(`${path} indents its lists, so the markers sit inside the text column`, async ({ page }) => {
+    await page.goto(path)
+    const column = await page.locator('.content-section p').first().boundingBox()
+    const items = await page.locator('.content-section li').all()
+    expect(items.length).toBeGreaterThan(0)
+    const markerRoom = 20
+    for (const item of items) expect((await item.boundingBox()).x).toBeGreaterThanOrEqual(column.x + markerRoom)
+  })
+}
