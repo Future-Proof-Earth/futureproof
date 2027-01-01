@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { expect, test } from 'vitest'
 import { PAGES } from '../pages'
@@ -15,20 +15,12 @@ test('each problem leads to the reform that answers it, in the same order', () =
   expect(linksIn(screen.getByRole('list', { name: /problem/i }))).toEqual(REFORMS)
 })
 
-test('the page runs from the problem to the idea, the crowd, what it asks, and joining in', () => {
+test('the page runs from the problem to the idea, what it asks, and joining in', () => {
   show(Home)
-  const order = [/problem/i, /idea/i, /try/i, /asks/i, /join/i]
+  const order = [/problem/i, /idea/i, /asks/i, /join/i]
   const headings = screen.getAllByRole('heading', { level: 2 }).map(heading => heading.textContent)
   expect(headings).toHaveLength(order.length)
   headings.forEach((heading, i) => expect(heading).toMatch(order[i]))
-})
-
-test('a visitor can tip the result without leaving the page', () => {
-  show(Home)
-  const verdict = () => screen.getByRole('status').getAttribute('data-against')
-  expect(verdict()).toBe('false')
-  fireEvent.change(screen.getByRole('slider'), { target: { value: '2' } })
-  expect(verdict()).toBe('true')
 })
 
 test('the waitlist form still asks only for an email, and says how it is handled', () => {

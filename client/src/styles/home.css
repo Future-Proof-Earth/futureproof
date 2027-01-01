@@ -35,33 +35,6 @@
     color: white;
 }
 
-/* Not a .content-section, whose paragraph styles would reach into the crowd. */
-.home-crowd {
-    width: 100%;
-    max-width: 800px;
-    margin: 0 0 3rem;
-    padding: 2rem;
-    border-radius: 15px;
-    background: rgba(255, 255, 255, 0.1);
-    color: white;
-    text-align: center;
-}
-
-.home-crowd h2 {
-    margin-bottom: 1rem;
-    font-size: 2rem;
-}
-
-.home-crowd h2 + p {
-    margin-bottom: 1.5rem;
-    font-size: 1.1rem;
-    line-height: 1.6;
-}
-
-.home-crowd .article-links {
-    margin-top: 1.5rem;
-}
-
 .demo-items {
     display: flex;
     flex-direction: column;
@@ -86,10 +59,6 @@
 }
 
 @media screen and (max-width: 768px) {
-    .home-crowd h2 {
-        font-size: 1.5rem;
-    }
-
     .demo-item {
         flex-direction: column;
         align-items: flex-start;
@@ -98,13 +67,5 @@
 
     .content-section .problems {
         grid-template-columns: 1fr;
-    }
-
-    .home-crowd {
-        padding: 1.25rem;
-    }
-
-    .home-crowd .keenness p {
-        min-height: 3em;
     }
 }

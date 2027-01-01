@@ -108,21 +108,6 @@ test('every page is two steps or fewer from the menu', async ({ page }) => {
   expect(PAGES.map(({ path }) => path).filter(path => !reached.has(path))).toEqual([])
 })
 
-test('the crowd on the home page fits on screen with its slider, and answers to the keyboard', async ({ page }) => {
-  await page.goto('/')
-  await page.evaluate(() => document.fonts.ready.then(() => undefined))
-  const verdict = page.locator('.crowd-verdict')
-  await expect(page.locator('canvas')).toHaveAttribute('style', /height/)
-  const room = await page.evaluate(() => {
-    const edge = selector => document.querySelector(selector).getBoundingClientRect()
-    return edge('.footer').top - edge('.nav-container').bottom - (edge('input[type="range"]').bottom - edge('.crowd').top)
-  })
-  expect(room).toBeGreaterThanOrEqual(0)
-  await page.getByRole('slider').focus()
-  await page.keyboard.press('End')
-  await expect(verdict).toHaveAttribute('data-against', 'true')
-})
-
 test('demo descriptions have room to be read on any screen', async ({ page }) => {
   await page.goto('/tools')
   const shares = await page.locator('.demo-item').evaluateAll(all => all.map(item => item.querySelector('p').offsetWidth / item.offsetWidth))

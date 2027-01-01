@@ -1,13 +1,8 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import ChangingText from '../components/ChangingText'
 import ContentSection from '../components/ContentSection'
 import DemoItem from '../components/DemoItem'
-import KeennessSlider from '../components/KeennessSlider'
 import ReformLoop from '../components/ReformLoop'
-import VoterCrowd from '../components/VoterCrowd'
-import { COUNTRY, POLICY } from '../components/scenes/crowdSteps'
-import { POLICIES } from '../data/tarrow'
 import '../styles/home.css'
 
 const PROBLEMS = [
@@ -17,8 +12,6 @@ const PROBLEMS = [
 ]
 
 function Home() {
-  const [ratio, setRatio] = useState(1)
-
   return (
     <div className="main-container home">
       <div className="text-container">
@@ -53,17 +46,6 @@ function Home() {
           <Link className="link-button" to="/future-proofing-governance">Read the whole idea</Link>
         </div>
       </ContentSection>
-
-      <section className="home-crowd">
-        <h2>Try it</h2>
-        <p>What happens when only the people who care turn up? Here are a thousand invented people, deciding one policy.</p>
-        <h3>{POLICIES[POLICY]}?</h3>
-        <VoterCrowd country={COUNTRY} policy={POLICY} ratio={ratio} />
-        <KeennessSlider ratio={ratio} keenerSide={COUNTRY.keenerSide[POLICY]} onChange={setRatio} />
-        <div className="article-links">
-          <Link className="link-button" to="/composition-over-inheritance">See how this works</Link>
-        </div>
-      </section>
 
       <ContentSection>
         <h2>What it asks of us</h2>
