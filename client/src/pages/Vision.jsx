@@ -23,7 +23,7 @@ function Vision() {
           <br />
             <ul>
               <li>Governance systems based on modern software development principles</li>
-              <li>A fairer share of resources, because money does the most good for those who have least</li>
+              <li>A fairer share of resources</li>
               <li>Making misinformation easier to spot</li>
               <li>Enhanced critical thinking</li>
               <li>Higher engagement with the political process</li>
