@@ -18,7 +18,7 @@ export function crowdFor({ people, keenerSide }, policy, ratio, visitorVote = nu
     const yes = wants[policy]
     return { yes, roll: rolls[policy], votes: votesOn(rolls[policy], yes === keenerSide[policy], ratio) }
   })
-  if (visitorVote !== null) dots.push({ yes: visitorVote, roll: -1, votes: true })
+  if (visitorVote !== null) dots.push({ yes: visitorVote, roll: -1, votes: true, isVisitor: true })
   const [everyone, voting] = [count(dots), count(dots.filter(dot => dot.votes))]
   return { dots, everyone, voting, wanted: everyone.yes > everyone.no, decided: voting.yes > voting.no }
 }

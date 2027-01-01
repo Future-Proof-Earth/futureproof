@@ -1,7 +1,7 @@
 import { all, idsOf } from '../scroll/steps'
 
-export const PARTIES = { conservative: 'Conservative', libDem: 'Lib Dem', labour: 'Labour', green: 'Green' }
-export const FIT = { fitConservative: 38, fitLibDem: 58, fitLabour: 75, fitGreen: 64 }
+export const PARTIES = { harbour: 'Harbour', lantern: 'Lantern', orchard: 'Orchard', meadow: 'Meadow' }
+export const FIT = { fitHarbour: 38, fitLantern: 58, fitOrchard: 75, fitMeadow: 64 }
 export const EXPERTS = {
   energyA: 'Energy', energyB: 'Energy', financeA: 'Finance', financeB: 'Finance',
   healthA: 'Health', healthB: 'Health', environmentA: 'Environment', environmentB: 'Environment',
@@ -15,7 +15,7 @@ export const CARDS = {
 
 const PARTY_IDS = Object.keys(PARTIES)
 const CARD_IDS = Object.keys(CARDS)
-const MARKS = ['markConservative', 'markLibDem', 'markLabourA', 'markLabourB', 'markGreen']
+const MARKS = ['markHarbour', 'markLantern', 'markOrchardA', 'markOrchardB', 'markMeadow']
 const CHOSEN = ['energyB', 'healthB', 'environmentA', 'financeB']
 const POLICIES = [1, 2, 3, 4, 5, 6].map(n => `policy${n}`)
 const WINNERS = ['policy3', 'policy4', 'policy6']
@@ -56,34 +56,34 @@ export const policiesSteps = [
   {
     id: 'fit',
     caption: 'When you vote for a party, you inherit all their policies, whether you agree with them or not.',
-    aside: 'In this example, the voter agrees with 38% of the Conservative manifesto, 58% of the Lib Dem, 75% of the Labour and 64% of the Green.',
+    aside: 'In this example, the voter agrees with 38% of the Harbour manifesto, 58% of the Lantern, 75% of the Orchard and 64% of the Meadow.',
     elements: { voter: 'normal', ...parties('normal'), ...fits('normal') },
   },
   {
     id: 'closest',
     caption: 'Either we have to vote based on the best fit manifesto…',
-    aside: 'The voter says: I must vote Labour, which is the closest fit to me.',
-    elements: { voter: 'normal', ...parties('dimmed'), ...fits('dimmed'), legend: 'normal', labour: 'normal', fitLabour: 'normal', sayClosest: 'highlighted' },
+    aside: 'The voter says: I must vote Orchard, which is the closest fit to me.',
+    elements: { voter: 'normal', ...parties('dimmed'), ...fits('dimmed'), legend: 'normal', orchard: 'normal', fitOrchard: 'normal', sayClosest: 'highlighted' },
   },
   {
     id: 'agree',
     caption: 'Or we vote based on a policy we care most about… I agree with all these policies.',
-    aside: 'The voter is linked to one Conservative policy, one Lib Dem, two Labour and one Green.',
+    aside: 'The voter is linked to one Harbour policy, one Lantern, two Orchard and one Meadow.',
     elements: { voter: 'normal', ...parties('normal'), ...all([...MARKS, ...idsOf(AGREE_LINKS)], 'normal') },
   },
   {
     id: 'care',
     caption: 'But I care about this one more than anything else.',
-    aside: 'The Conservative policy stands out from the rest.',
+    aside: 'The Harbour policy stands out from the rest.',
     elements: {
       voter: 'normal', ...parties('normal'), ...all([...MARKS, ...idsOf(AGREE_LINKS)], 'dimmed'),
-      markConservative: 'highlighted', 'voter-markConservative': 'highlighted',
+      markHarbour: 'highlighted', 'voter-markHarbour': 'highlighted',
     },
   },
   {
     id: 'forced',
-    caption: 'So I must vote for Conservative.',
-    elements: { voter: 'normal', ...parties('dimmed'), conservative: 'normal' },
+    caption: 'So I must vote for Harbour.',
+    elements: { voter: 'normal', ...parties('dimmed'), harbour: 'normal' },
   },
   {
     id: 'slim',

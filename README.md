@@ -64,6 +64,8 @@ npm run test:e2e                  # browser tests, against a production build
 - `client/` — React + Vite frontend
   - `src/components/scroll/` — the scroll-driven scene component and shared SVG drawings
   - `src/components/scenes/` — one scene per illustration: what each step shows, and where it sits on wide and phone screens
+  - `src/pages/FutureProofingGovernance.jsx` — the introduction to the three reforms. Each reform has its own article and scene: `Composition.jsx`, `ContinuousDelivery.jsx` and `DataDriven.jsx`
+  - `src/components/ReformLoop.jsx` — the loop that joins the three reforms
   - `src/data/narrativeFacts.js` and `articles.js` — the Narrative Shift fact sheet, and the versions that may only use facts from it
   - `src/data/wealthTaxQuestions.js` — the Decision Explorer questions. It holds questions only, never answers
   - `src/data/tarrow.js` — the invented country in Vote by Policy: its policies, its parties and the stored averages. After changing a policy position, run the unit tests and copy the averages they report

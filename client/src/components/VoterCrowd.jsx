@@ -5,6 +5,7 @@ import '../styles/crowd.css'
 
 const COLOURS = { yes: '#ffe08a', no: '#9df3ff' }
 const TRAVEL_MS = 450
+const VISITOR_RADIUS = 5
 
 const Counts = ({ block, title, sides }) => (
   <p className="crowd-counts" data-block={block}>
@@ -18,24 +19,34 @@ function verdict(wanted, decided) {
 }
 
 function draw(context, { places, radius, height }, dots, progress, width) {
-  const dot = ([x, y]) => {
+  const dot = ([x, y], size = radius) => {
     context.beginPath()
-    context.arc(x, y, radius, 0, Math.PI * 2)
+    context.arc(x, y, size, 0, Math.PI * 2)
     context.fill()
   }
   context.clearRect(0, 0, width, height)
-  places.forEach(({ home, booth }, i) => {
+  const travelling = ({ home, booth }, i) => {
     const along = progress[i] ** 2 * (3 - 2 * progress[i])
+    return along === 0 ? null : home.map((from, axis) => from + (booth[axis] - from) * along)
+  }
+  places.forEach((place, i) => {
     context.fillStyle = dots[i].yes ? COLOURS.yes : COLOURS.no
     context.globalAlpha = dots[i].votes ? 1 : 0.38
-    dot(home)
-    if (along === 0) return
+    dot(place.home)
+    const now = travelling(place, i)
     context.globalAlpha = 1
-    dot(home.map((from, axis) => from + (booth[axis] - from) * along))
+    if (now) dot(now)
   })
   context.globalAlpha = 0.9
   context.fillStyle = 'white'
   context.fillRect(width / 2 - 1, 0, 2, height)
+
+  // Drawn last, so nobody stands in front of the visitor.
+  const visitor = dots.findIndex(({ isVisitor }) => isVisitor)
+  if (visitor === -1) return
+  context.globalAlpha = 1
+  const inside = ([x, y]) => [x, y].map((at, axis) => Math.min([width, height][axis] - VISITOR_RADIUS, Math.max(VISITOR_RADIUS, at)))
+  for (const place of [places[visitor].home, travelling(places[visitor], visitor)]) if (place) dot(inside(place), VISITOR_RADIUS)
 }
 
 /**
@@ -88,7 +99,7 @@ function VoterCrowd({ country, policy, ratio, visitorVote = null, showVoters = t
 
   return (
     <div className="crowd">
-      <Counts block="everyone" title="Everyone" sides={crowd.everyone} />
+      <Counts block="everyone" title={visitorVote === null ? 'Everyone' : "Everyone. You're the white dot"} sides={crowd.everyone} />
       <div className="crowd-picture">
         <canvas ref={canvas} role="img" aria-label="One dot for each person. Yes is on the left and no is on the right. The people who vote are also gathered below." />
       </div>

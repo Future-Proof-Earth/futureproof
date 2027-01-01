@@ -521,6 +521,29 @@ input[type="range"]::-webkit-slider-thumb:hover {
     font-size: 1.4rem;
 }
 
+.content-section .article-lead {
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.article-links {
+    justify-content: center;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+}
+
+.article-links .link-button {
+    white-space: normal;
+}
+
+.content-section p a,
+.article-next {
+    color: white;
+}
+
 /* END */
 
 

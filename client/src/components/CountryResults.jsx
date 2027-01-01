@@ -90,7 +90,7 @@ function CountryResults({ outcome, votes, ratio, country, number, onRatio, onAno
       <div className="map-actions">
         <button type="button" className="vote-button" onClick={onAnotherCountry}>Try another country</button>
         <button type="button" className="question-back" onClick={onChangeVotes}>Change my votes</button>
-        <Link className="question-back" to="/future-proofing-governance">Read the idea behind this</Link>
+        <Link className="question-back" to="/composition-over-inheritance">Read the idea behind this</Link>
       </div>
     </>
   )

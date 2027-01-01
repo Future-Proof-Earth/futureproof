@@ -40,7 +40,12 @@
     font-variant-numeric: lining-nums tabular-nums;
 }
 
+.crowd-counts span {
+    text-align: center;
+}
+
 .crowd-counts strong {
+    white-space: nowrap;
     font-size: 1.1rem;
 }
 
