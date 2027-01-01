@@ -166,3 +166,27 @@ test('the crowd, its verdict and the slider can all be seen at once', async ({ p
   })
   expect(room).toBeGreaterThanOrEqual(0)
 })
+
+test('the visitor can find their own white dot, among everyone and among the voters', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page)
+  const whiteDots = () => page.locator('canvas').evaluate(canvas => {
+    const { width, height } = canvas
+    const { data } = canvas.getContext('2d').getImageData(0, 0, width, height)
+    const rows = new Set()
+    for (let i = 0; i < data.length; i += 4) {
+      const x = (i / 4) % width
+      const besideTheLine = Math.abs(x - width / 2) < 3 * devicePixelRatio
+      if (!besideTheLine && data[i] === 255 && data[i + 1] === 255 && data[i + 2] === 255 && data[i + 3] === 255) rows.add(Math.floor(i / 4 / width))
+    }
+    return [...rows].sort((a, b) => a - b).filter((row, i, all) => row - all[i - 1] !== 1).length
+  })
+  for (const policy of await page.getByRole('group').all()) await policy.getByRole('radio', { name: 'Yes' }).check()
+  await goToResults(page)
+  await expect.poll(whiteDots).toBe(2)
+  await button(page, /change my votes/i).click()
+  for (const policy of await page.getByRole('group').all()) await policy.getByRole('radio', { name: 'Leave it' }).check()
+  await goToResults(page)
+  await expect(page.locator('canvas')).toHaveAttribute('style', /height/)
+  expect(await whiteDots()).toBe(0)
+})

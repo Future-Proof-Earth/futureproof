@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 
-const PAGE = '/future-proofing-governance'
+
+const PAGES = { policies: '/composition-over-inheritance', continuous: '/continuous-integration-and-delivery', 'data-driven': '/data-driven-decisions' }
 
 const SCENES = {
   policies: ['intro', 'parties', 'fit', 'closest', 'agree', 'care', 'forced', 'slim', 'imagine', 'choose', 'mine', 'everyone', 'winners', 'society'],
@@ -10,20 +11,13 @@ const SCENES = {
 
 // The page grows by hundreds of pixels when the web font arrives, so nothing is measured before then.
 const fontsReady = page => page.evaluate(() => document.fonts.ready.then(() => undefined))
-const open = async page => {
-  await page.goto(PAGE)
-  await fontsReady(page)
-}
-
-test('has a scene in place of every embed', async ({ page }) => {
-  await open(page)
-  await expect(page.locator('iframe')).toHaveCount(0)
-  const ids = await page.locator('[data-scene]').evaluateAll(all => all.map(el => el.dataset.scene))
-  expect(ids).toEqual(Object.keys(SCENES))
-})
-
 for (const [name, STEPS] of Object.entries(SCENES)) test.describe(name, () => {
   const SCENE = `[data-scene="${name}"]`
+
+  const open = async page => {
+    await page.goto(PAGES[name])
+    await fontsReady(page)
+  }
 
   const scene = page => page.locator(SCENE)
   const currentStep = page => scene(page).getAttribute('data-step')
@@ -168,7 +162,7 @@ for (const [name, STEPS] of Object.entries(SCENES)) test.describe(name, () => {
     await open(page)
     await scrollToStep(page, STEPS[3])
     await expect(scene(page).locator('a, button, input, [tabindex]')).toHaveCount(0)
-    await page.getByRole('link', { name: 'email' }).focus()
+    await page.locator(`${SCENE} ~ * a`).first().focus()
     await page.keyboard.press('Shift+Tab')
     expect(await page.evaluate(() => document.activeElement.tagName)).toBe('A')
   })

@@ -195,7 +195,7 @@ test('focus moves to a new heading at each step', () => {
   expect(heading()).toHaveTextContent(first)
 })
 
-test('the results lead to the governance article', () => {
+test('the results lead to the article on composition', () => {
   goToResults()
-  expect(screen.getByRole('link')).toHaveAttribute('href', '/future-proofing-governance')
+  expect(screen.getByRole('link')).toHaveAttribute('href', '/composition-over-inheritance')
 })

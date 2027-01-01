@@ -24,6 +24,14 @@ test('shows both counts beside the picture, and says in words when the result go
   expect(screen.getByRole('img')).toHaveAccessibleName()
 })
 
+test('tells the visitor which dot is theirs, only when they voted on this policy', () => {
+  const { rerender } = show({ ratio: 1, visitorVote: true })
+  const everyone = () => document.querySelector('[data-block="everyone"]')
+  expect(everyone()).toHaveTextContent(/\byou\b/i)
+  rerender(<VoterCrowd country={country} policy={policy} ratio={1} visitorVote={null} />)
+  expect(everyone()).not.toHaveTextContent(/\byou\b/i)
+})
+
 test('can show everyone before anybody votes, with no result yet', () => {
   show({ ratio: 1, showVoters: false })
   expect(numbers('everyone')).toHaveLength(2)

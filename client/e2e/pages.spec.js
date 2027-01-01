@@ -70,13 +70,27 @@ test('the footer covers none of the last lines of the privacy page', async ({ pa
   expect(last.y + last.height).toBeLessThanOrEqual(footer.y)
 })
 
-for (const path of ['/vision', '/future-proofing-governance']) {
-  test(`${path} indents its lists, so the markers sit inside the text column`, async ({ page }) => {
+test('the vision page indents its list, so the markers sit inside the text column', async ({ page }) => {
+  await page.goto('/vision')
+  const column = await page.locator('.content-section p').first().boundingBox()
+  const items = await page.locator('.content-section li').all()
+  expect(items.length).toBeGreaterThan(0)
+  const markerRoom = 20
+  for (const item of items) expect((await item.boundingBox()).x).toBeGreaterThanOrEqual(column.x + markerRoom)
+})
+
+for (const path of ['/', '/future-proofing-governance']) {
+  test(`${path} has nothing wider than a phone`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 })
     await page.goto(path)
-    const column = await page.locator('.content-section p').first().boundingBox()
-    const items = await page.locator('.content-section li').all()
-    expect(items.length).toBeGreaterThan(0)
-    const markerRoom = 20
-    for (const item of items) expect((await item.boundingBox()).x).toBeGreaterThanOrEqual(column.x + markerRoom)
+    await expect(page.locator('#root h1, #root h2, #root .tagline').first()).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
   })
 }
+
+test('the loop on the introduction can be followed by keyboard to an article', async ({ page }) => {
+  await page.goto('/future-proofing-governance')
+  await page.locator('.reform-loop a').nth(1).focus()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL('/composition-over-inheritance')
+})
