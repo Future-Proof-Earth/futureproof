@@ -7,7 +7,7 @@ function Vision() {
         <article>
           <h2>Our vision of the future</h2><br />
           <p>We envision a society where everyone thrives through better organisation, mutual support, and the ethical use of technology. 
-            Where human worth is recognized in all its dimensions - from creativity and compassion to wisdom and resilience - 
+            Where human worth is recognised in all its dimensions - from creativity and compassion to wisdom and resilience - 
             where suffering is prevented through collective action, and where scientific principles and modern innovations serve to strengthen truth and good governance.</p>
           
           <p>We see a future where decisions are guided by clear evidence rather than prejudice, where systems adapt continuously to serve people better, 
@@ -23,8 +23,8 @@ function Vision() {
           <br />
             <ul>
               <li>Governance systems based on modern software development principles</li>
-              <li>Equitable resource distribution based primarily on utilitarian mathematics</li>
-              <li>Elimination of misinformation</li>
+              <li>A fairer share of resources, because money does the most good for those who have least</li>
+              <li>Making misinformation easier to spot</li>
               <li>Enhanced critical thinking</li>
               <li>Higher engagement with the political process</li>
               <li>Promotion of mindfulness, understanding and gratitude</li>
@@ -33,7 +33,7 @@ function Vision() {
 
           <div className="call-to-action">
             <h3>How we're making this vision a reality</h3>
-            <p>Through innovative tools and technologies, we're working to identify misinformation, reveal data biases, and empower better decision-making. This is just the beginning of our journey toward a more transparent, efficient, and equitable society.</p>
+            <p>We're building small interactive tools that show how facts get framed, and how much sits behind a single vote. This is just the beginning of our journey toward a more transparent, efficient, and equitable society.</p>
             <p><strong>We need your help!</strong></p>
             <p>Making this vision a reality requires collaboration and support. If you are interested in what we are doing and want to help, please get in contact by <a href="mailto:futureproof@strangelabs.io" target="_blank" rel="noopener noreferrer">email</a></p>
           </div>
