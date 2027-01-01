@@ -27,4 +27,9 @@ export const PAGES = [
     title: 'Decision Explorer | Futureproof',
     description: 'Navigate the complexity behind major policy decisions. Uncover the interconnected factors that shape our choices.',
   },
+  {
+    path: '/privacy',
+    title: 'Privacy and company details | Futureproof',
+    description: 'Who runs Futureproof, what happens to your email address if you join the waitlist, and how to have it removed.',
+  },
 ]

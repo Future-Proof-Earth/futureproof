@@ -28,6 +28,7 @@ function Home() {
           <input type="email" name="email" placeholder="Enter your email" required className="email-input" />
           <button type="submit" className="cta-button">Join the waitlist</button>
         </form>
+        <p className="waitlist">We use your email only to send you news about Futureproof. <Link to="/privacy">How we handle it</Link></p>
       </ContentSection>
 
       <ContentSection>
