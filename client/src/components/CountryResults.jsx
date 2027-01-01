@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { AVERAGES, COUNTRY, PARTIES, POLICIES } from '../data/tarrow'
-import { countMatches, SETTINGS } from '../utils/electorate'
+import { countMatches } from '../utils/electorate'
 import { yesNo } from '../utils/yesNo'
+import PolicyCrowd from './PolicyCrowd'
 
 const TIMES = { 1: 'Equally likely', 1.25: '1.25 times', 1.5: '1.5 times', 2: 'Twice' }
 const WAYS = ['By party', 'Everyone', 'Only those who care']
@@ -17,7 +18,7 @@ const Row = ({ name, cells }) => (
   </tr>
 )
 
-function CountryResults({ outcome, votes, ratio, country, onRatio, onAnotherCountry, onChangeVotes }) {
+function CountryResults({ outcome, votes, ratio, country, number, onRatio, onAnotherCountry, onChangeVotes }) {
   const { winner, wanted, ways, averageChoices } = outcome
   const voted = votes.filter(vote => vote !== null).length
   const matches = ways.map(results => countMatches(results, wanted))
@@ -26,10 +27,12 @@ function CountryResults({ outcome, votes, ratio, country, onRatio, onAnotherCoun
   return (
     <>
       <p className="question-count" role="status">
-        Country {country}: the {PARTIES[winner].name} wins. Its results match what most people want on{' '}
+        Country {number}: the {PARTIES[winner].name} wins. Its results match what most people want on{' '}
         <strong>{matches[0]} of {total}</strong> policies. Leaving each policy to those who care matches on{' '}
         <strong>{matches[2]} of {total}</strong>.
       </p>
+
+      <PolicyCrowd key={number} country={country} votes={votes} ratio={ratio} onRatio={onRatio} />
 
       <table className="results-table">
         <caption>Three ways to decide</caption>
@@ -46,19 +49,6 @@ function CountryResults({ outcome, votes, ratio, country, onRatio, onAnotherCoun
         Everyone voting on everything always scores {total} out of {total}, because that is how we measure what most people want.
         The cost is that everyone has to make {total} choices.
       </p>
-
-      <fieldset className="keenness">
-        <legend>Are the people who care like everyone else?</legend>
-        <p>On every policy, one side is this much more likely to vote than the other:</p>
-        <div className="choices">
-          {SETTINGS.map(setting => (
-            <label key={setting} className="choice">
-              <input type="radio" name="ratio" value={setting} checked={ratio === setting} onChange={() => onRatio(setting)} />
-              <span>{TIMES[setting]}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
 
       <table className="results-table policy-table">
         <caption>Every policy, each way</caption>

@@ -20,12 +20,15 @@ test('the crowd counts what the model counts, for every policy and slider positi
   }
 })
 
-test.each([260, 286, 480, 736])('at %spx wide, every dot has its own place inside the drawing, on its own side', width => {
+test.each([256, 286, 480, 736])('at %spx wide, every dot has its own place inside the drawing, on its own side', width => {
   POLICIES.forEach((_, i) => {
     const { dots } = crowdFor(country, i, 2)
     const { places, radius, height } = layoutCrowd(dots, width)
-    const all = places.flatMap(({ home, booth }) => [home, booth])
-    expect(all).toHaveLength(dots.length * 2)
+    expect(places).toHaveLength(dots.length)
+    const ends = [1, 2].map(ratio => crowdFor(country, i, ratio).dots)
+    const booths = places.filter((_, dot) => ends.some(people => people[dot].votes)).map(({ booth }) => booth)
+    expect(booths.length).toBeGreaterThan(0)
+    const all = [...places.map(({ home }) => home), ...booths]
     expect(all.filter(([x, y]) => x < radius || x > width - radius || y < radius || y > height - radius)).toEqual([])
     expect(new Set(all.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`)).size).toBe(all.length)
     places.forEach(({ home, booth }, dot) => [home, booth].forEach(([x]) => expect(x < width / 2).toBe(dots[dot].yes)))

@@ -26,8 +26,7 @@
     margin-bottom: 1.5rem;
 }
 
-.policy-vote legend,
-.keenness legend {
+.policy-vote legend {
     margin-bottom: 0.5rem;
     font-size: 1.1rem;
     font-weight: 700;
@@ -55,7 +54,7 @@
     font-weight: 700;
 }
 
-.vote-by-policy input {
+.vote-by-policy input[type="radio"] {
     accent-color: #5a2a7a;
 }
 
@@ -163,14 +162,6 @@
     display: block;
     font-size: 0.8rem;
     font-weight: 400;
-}
-
-.keenness {
-    margin: 2rem 0;
-}
-
-.keenness p {
-    margin-bottom: 0.75rem;
 }
 
 .vote-by-policy input:focus-visible,

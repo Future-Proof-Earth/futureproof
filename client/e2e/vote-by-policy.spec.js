@@ -154,3 +154,15 @@ test('people travel to the vote, unless reduced motion is set', async ({ page })
   expect(await settles('1')).toBe(true)
   expect(await picture(page)).not.toBe(before)
 })
+
+test('the crowd, its verdict and the slider can all be seen at once', async ({ page }) => {
+  await open(page)
+  await goToResults(page)
+  await expect(page.locator('canvas')).toHaveAttribute('style', /height/)
+  const room = await page.evaluate(() => {
+    const edge = selector => document.querySelector(selector).getBoundingClientRect()
+    const needed = edge('input[type="range"]').bottom - edge('.crowd').top
+    return edge('.footer').top - edge('.nav-container').bottom - needed
+  })
+  expect(room).toBeGreaterThanOrEqual(0)
+})

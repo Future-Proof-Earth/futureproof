@@ -13,4 +13,8 @@ vi.stubGlobal('matchMedia', query => ({
 Element.prototype.scrollIntoView = () => {}
 vi.stubGlobal('scrollTo', () => {})
 
+// Nor draw on a canvas, or watch sizes.
+HTMLCanvasElement.prototype.getContext = () => null
+vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} })
+
 afterEach(cleanup)

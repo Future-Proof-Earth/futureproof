@@ -28,8 +28,8 @@ export const PARTIES = PARTY_NAMES.map((name, party) => ({
 
 // From averageMatches. After changing anything above, the failing test prints the new figures.
 export const AVERAGES = [
-  { ratio: 1, party: 6.245, caring: 8.95 },
-  { ratio: 1.25, party: 6.275, caring: 7.49 },
-  { ratio: 1.5, party: 6.29, caring: 5.285 },
-  { ratio: 2, party: 6.315, caring: 4.825 },
+  { ratio: 1, party: 6.175, caring: 8.92 },
+  { ratio: 1.25, party: 6.235, caring: 7.51 },
+  { ratio: 1.5, party: 6.265, caring: 5.31 },
+  { ratio: 2, party: 6.33, caring: 4.835 },
 ]

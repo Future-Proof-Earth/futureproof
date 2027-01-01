@@ -3,7 +3,7 @@ import CountryResults from '../components/CountryResults'
 import PartyCards from '../components/PartyCards'
 import PolicyVotes from '../components/PolicyVotes'
 import { COUNTRY, PARTIES, POLICIES } from '../data/tarrow'
-import { addVisitor, buildCountry, byEveryone, byParty, byThoseWhoCare, SETTINGS } from '../utils/electorate'
+import { addVisitor, buildPeople, byEveryone, byParty, byThoseWhoCare, SETTINGS, votersAt } from '../utils/electorate'
 import '../styles/questions.css'
 import '../styles/voting.css'
 
@@ -29,11 +29,13 @@ function VoteByPolicy() {
   const heading = useRef(null)
   const shownStep = useRef(step)
 
+  const country = useMemo(() => buildPeople({ parties: PARTIES, seed }), [seed])
+
   const outcome = useMemo(() => {
     if (step !== 'results') return null
     const visitor = { votes, party: choice === 'none' ? null : choice }
-    return decideEachWay(addVisitor(buildCountry({ parties: PARTIES, seed, ratio }), visitor))
-  }, [step, votes, choice, seed, ratio])
+    return decideEachWay(addVisitor(votersAt(country, PARTIES, ratio), visitor))
+  }, [step, votes, choice, country, ratio])
 
   useEffect(() => {
     if (shownStep.current === step) return
@@ -66,7 +68,7 @@ function VoteByPolicy() {
         )}
         {step === 'results' && (
           <CountryResults
-            outcome={outcome} votes={votes} ratio={ratio} country={seed} onRatio={setRatio}
+            outcome={outcome} votes={votes} ratio={ratio} country={country} number={seed} onRatio={setRatio}
             onAnotherCountry={() => setSeed(seed + 1)} onChangeVotes={() => setStep('votes')}
           />
         )}
