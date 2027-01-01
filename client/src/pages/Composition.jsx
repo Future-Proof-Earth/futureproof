@@ -36,7 +36,7 @@ function Composition() {
         <ContentSection>
           <div className="article-links">
             <Link className="link-button" to="/vote-by-policy">Try voting by policy</Link>
-            <Link className="article-next" to="/continuous-integration-and-delivery">Next: Continuous integration and delivery</Link>
+            <Link className="link-button" to="/continuous-integration-and-delivery">Next: Continuous integration and delivery</Link>
           </div>
         </ContentSection>
       </div>
