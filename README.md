@@ -78,7 +78,7 @@ npm run test:e2e                  # browser tests, against a production build
 
 ## Deployment
 - To build the frontend for production, run `yarn build` in the `client` directory.
-- Merging to `main` deploys `client/dist` to https://future-proof.earth through GitHub Pages (`.github/workflows/deploy.yml`). The backend is not deployed.
+- Merging to `main` deploys `client/dist` to https://future-proof.earth through GitHub Pages (`.github/workflows/deploy.yml`). The unit and browser tests run first, and a failure stops the deploy. Pull requests run the same tests without deploying. The backend is not deployed.
 - Every route needs an entry in `client/src/pages.js`. The build writes an HTML file from it, with the page's title and description. Without one, direct links to the route return 404.
 - The build also writes `404.html`, which GitHub Pages serves for any unknown address.
 - `client/public/share.png` is the picture shown when a link is shared. `npm run share-image` redraws it from the Decision Explorer questions.
