@@ -66,6 +66,8 @@ npm run test:e2e                  # browser tests, against a production build
   - `src/components/scenes/` — one scene per illustration: what each step shows, and where it sits on wide and phone screens
   - `src/data/narrativeFacts.js` and `articles.js` — the Narrative Shift fact sheet, and the versions that may only use facts from it
   - `src/data/wealthTaxQuestions.js` — the Decision Explorer questions. It holds questions only, never answers
+  - `src/data/tarrow.js` — the invented country in Vote by Policy: its policies, its parties and the stored averages. After changing a policy position, run the unit tests and copy the averages they report
+  - `src/utils/electorate.js` — the Vote by Policy model: how voters are made and how each way of deciding counts them. The results text in `CountryResults.jsx` depends on which way wins, and a unit test fails if that changes
 - `server/` — Express backend API
 
 ---
