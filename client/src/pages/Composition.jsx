@@ -38,7 +38,8 @@ function Composition() {
               <Link to="/narrative-shift">Narrative Shift</Link> and <Link to="/decision-explorer">Decision Explorer</Link> show what that research is up against.</p>
           <p>If we skipped a vote on something we thought we didn&apos;t care about, and the result affected us badly, we would likely vote on it the next time.
               Everything is related: climate affects mining, mining affects taxes, and so on. So before long you would be voting on all the things you care about.
-              And if everyone votes the way they believe is correct, it is likely to slowly pull the policies you&apos;re not voting on towards your ethos as well.</p>
+              And if everyone votes the way they believe is correct, the results should slowly move towards what most people want,
+              as long as the people who turn up are like the people who don&apos;t.</p>
         </ContentSection>
       </div>
 
