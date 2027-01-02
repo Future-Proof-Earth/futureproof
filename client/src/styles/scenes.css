@@ -233,12 +233,13 @@
     stroke: rgba(45, 20, 80, 0.4);
 }
 
-.scene .party-labour .shape,
 .scene .party-B .shape { fill: #F4B8B8; }
-.scene .party-conservative .shape,
 .scene .party-A .shape { fill: #BBD3FA; }
-.scene .party-libDem .shape { fill: #FFE7A8; }
-.scene .party-green .shape { fill: #C3E3B8; }
+/* Invented parties, so none of these is a real party's colour. */
+.scene .party-harbour .shape { fill: #A9E0DC; }
+.scene .party-lantern .shape { fill: #E3CDB0; }
+.scene .party-orchard .shape { fill: #E5B5DC; }
+.scene .party-meadow .shape { fill: #C9C6F2; }
 .scene .party-ideal .shape { fill: #F4F0FC; }
 
 .scene .mark {

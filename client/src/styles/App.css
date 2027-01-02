@@ -521,6 +521,28 @@ input[type="range"]::-webkit-slider-thumb:hover {
     font-size: 1.4rem;
 }
 
+.content-section .article-lead {
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.article-links {
+    justify-content: center;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+}
+
+.article-links .link-button {
+    white-space: normal;
+}
+
+.content-section p a {
+    color: white;
+}
+
 /* END */
 
 
@@ -558,6 +580,12 @@ input[type="range"]::-webkit-slider-thumb:hover {
     .nav-demo-container {
         width: 100%;
         justify-content: center;
+        gap: 0.5rem;
+    }
+    .nav-demo-button {
+        padding: 0.5rem 0.6rem;
+        font-size: 0.8rem;
+        white-space: nowrap;
     }
     .text-container {
         font-size: 2rem;

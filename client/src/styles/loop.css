@@ -1,0 +1,94 @@
+/* Clockwise: one and two on top, then three below two and four below one. */
+.content-section .reform-loop,
+.reform-loop {
+    --gap: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "one two" "four three";
+    gap: var(--gap);
+    margin: 1.5rem 0 2.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.reform-loop li {
+    position: relative;
+}
+
+.reform-loop li:nth-child(1) { grid-area: one; }
+.reform-loop li:nth-child(2) { grid-area: two; }
+.reform-loop li:nth-child(3) { grid-area: three; }
+.reform-loop li:nth-child(4) { grid-area: four; }
+
+.reform-loop a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.4rem;
+    height: 100%;
+    padding: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+}
+
+.reform-loop a:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.reform-loop a:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+.reform-loop strong {
+    font-size: 1.15rem;
+}
+
+.reform-loop span {
+    font-size: 0.95rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.reform-loop li::after {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: var(--gap);
+    height: var(--gap);
+    color: white;
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.reform-loop li:nth-child(1)::after { content: "→" / ""; top: calc(50% - var(--gap) / 2); left: 100%; }
+.reform-loop li:nth-child(2)::after { content: "↓" / ""; top: 100%; left: calc(50% - var(--gap) / 2); }
+.reform-loop li:nth-child(3)::after { content: "←" / ""; top: calc(50% - var(--gap) / 2); right: 100%; }
+.reform-loop li:nth-child(4)::after { content: "↑" / ""; bottom: 100%; left: calc(50% - var(--gap) / 2); }
+
+@media screen and (max-width: 600px) {
+    .content-section .reform-loop,
+    .reform-loop {
+        --gap: 2.25rem;
+        grid-template-columns: 1fr;
+        grid-template-areas: "one" "two" "three" "four";
+        margin-bottom: 3.5rem;
+    }
+
+    .reform-loop li:nth-child(n)::after {
+        content: "↓" / "";
+        top: 100%;
+        right: auto;
+        bottom: auto;
+        left: calc(50% - var(--gap) / 2);
+    }
+
+    .reform-loop li:nth-child(4)::after {
+        content: "↺" / "";
+    }
+}

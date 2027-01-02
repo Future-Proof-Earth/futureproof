@@ -1,0 +1,196 @@
+.policy-crowd {
+    margin: 1.5rem 0 2.5rem;
+}
+
+.crowd-policy {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.6rem;
+}
+
+.policy-crowd .crowd-policy h3 {
+    flex: 1;
+    margin: 0;
+    font-size: 1.3rem;
+    line-height: 1.25;
+    text-align: center;
+}
+
+.crowd-policy button {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid white;
+    border-radius: 10px;
+    background: none;
+    color: white;
+    font: inherit;
+    font-size: 1.4rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.crowd-counts {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin: 0.75rem 0 0.4rem;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+.crowd-counts span {
+    text-align: center;
+}
+
+.crowd-counts strong {
+    white-space: nowrap;
+    font-size: 1.1rem;
+}
+
+.crowd-yes {
+    color: #ffe08a;
+}
+
+.crowd-no {
+    color: #9df3ff;
+}
+
+.crowd canvas {
+    display: block;
+    width: 100%;
+}
+
+.crowd-verdict {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.2rem;
+    margin-top: 0.75rem;
+    padding: 0.5rem;
+    border: 2px solid white;
+    border-radius: 12px;
+    font-size: clamp(0.9rem, 4vw, 1.2rem);
+    font-weight: 700;
+    text-align: center;
+}
+
+.crowd-verdict:empty {
+    border-color: transparent;
+}
+
+.crowd-verdict[data-against="true"] {
+    background: white;
+    color: #5a2a7a;
+}
+
+.keenness {
+    margin-top: 1.25rem;
+    text-align: center;
+}
+
+.keenness label {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.keenness p {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 1.5em;
+    line-height: 1.5;
+}
+
+/* App.css loads after this file, so its range style needs beating. The margins leave room for the handle. */
+.keenness input[type="range"] {
+    display: block;
+    margin: 0.9rem 0;
+    cursor: pointer;
+}
+
+.keenness input[type="range"]:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 8px;
+}
+
+.keenness-ends {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+
+/* In a scene the crowd takes whatever height the words and the slider leave. */
+.crowd-stage {
+    display: flex;
+    flex-direction: column;
+    max-width: 760px;
+    height: 100%;
+    margin: 0 auto;
+}
+
+.crowd-stage .crowd {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.crowd-stage .crowd-picture {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.crowd-stage-slider {
+    flex: none;
+    height: 8.5rem;
+}
+
+.crowd-stage .keenness {
+    margin-top: 0.5rem;
+}
+
+@media screen and (max-width: 768px) {
+    /* Two lines, so the slider stays still as the sentence changes length. */
+    .policy-crowd .keenness p {
+        min-height: 3em;
+    }
+
+    .crowd-stage {
+        height: var(--drawing);
+        padding: 0 1.25rem;
+    }
+
+    .crowd-stage .crowd-counts {
+        margin: 0.25rem 0 0.2rem;
+    }
+
+    .crowd-stage .crowd-verdict {
+        min-height: 2.4rem;
+        margin-top: 0.3rem;
+        padding: 0.25rem;
+    }
+
+    .crowd-stage-slider {
+        height: 5.5rem;
+    }
+
+    .crowd-stage .keenness {
+        margin-top: 0.3rem;
+    }
+
+    .crowd-stage .keenness label,
+    .crowd-stage .keenness-ends {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .crowd-stage .keenness p {
+        font-size: 0.9rem;
+    }
+}

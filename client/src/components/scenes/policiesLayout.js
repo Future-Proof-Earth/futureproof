@@ -15,9 +15,9 @@ export const WIDE = {
   crowd: { scale: 0.72, people: [[-370, 0], [-290, 14], [-215, -8], [-140, 18], [-70, -6], [0, 12], [70, -8], [145, 16], [220, -6], [295, 12], [370, -4], [-330, 66], [-180, 70], [-30, 68], [110, 68], [255, 70]] },
   at: {
     voter: { x: 450, y: 420, s: 1.2 }, questions: { x: 450, y: 345 }, sayClosest: { x: 760, y: 300 },
-    labour: { x: 125, y: 360 }, conservative: { x: 262, y: 260 }, libDem: { x: 638, y: 260 }, green: { x: 775, y: 360 },
-    markLabourA: { x: 125, y: 400 }, markLabourB: { x: 125, y: 445 }, markConservative: { x: 262, y: 210 }, markLibDem: { x: 638, y: 220 }, markGreen: { x: 775, y: 390 },
-    fitConservative: { x: 250, y: 150 }, fitLibDem: { x: 560, y: 150 }, fitLabour: { x: 250, y: 420 }, fitGreen: { x: 560, y: 420 }, legend: { x: 330, y: 588 },
+    orchard: { x: 125, y: 360 }, harbour: { x: 262, y: 260 }, lantern: { x: 638, y: 260 }, meadow: { x: 775, y: 360 },
+    markOrchardA: { x: 125, y: 400 }, markOrchardB: { x: 125, y: 445 }, markHarbour: { x: 262, y: 210 }, markLantern: { x: 638, y: 220 }, markMeadow: { x: 775, y: 390 },
+    fitHarbour: { x: 250, y: 150 }, fitLantern: { x: 560, y: 150 }, fitOrchard: { x: 250, y: 420 }, fitMeadow: { x: 560, y: 420 }, legend: { x: 330, y: 588 },
     energyA: { x: 110, y: 90 }, healthA: { x: 330, y: 80 }, financeA: { x: 570, y: 80 }, environmentB: { x: 790, y: 90 },
     healthB: { x: 120, y: 260 }, environmentA: { x: 345, y: 250 }, energyB: { x: 565, y: 250 }, financeB: { x: 790, y: 260 },
     crowd: { x: 450, y: 470 },
@@ -27,13 +27,13 @@ export const WIDE = {
   },
   steps: {
     intro: { voter: { x: 450, y: 310, s: 2.4 } },
-    fit: { voter: { x: 760, y: 430, s: 1.4 }, conservative: { x: 100, y: 150 }, libDem: { x: 410, y: 150 }, labour: { x: 100, y: 420 }, green: { x: 410, y: 420 } },
-    closest: { voter: { x: 760, y: 430, s: 1.4 }, conservative: { x: 100, y: 150 }, libDem: { x: 410, y: 150 }, labour: { x: 100, y: 420 }, green: { x: 410, y: 420 } },
+    fit: { voter: { x: 760, y: 430, s: 1.4 }, harbour: { x: 100, y: 150 }, lantern: { x: 410, y: 150 }, orchard: { x: 100, y: 420 }, meadow: { x: 410, y: 420 } },
+    closest: { voter: { x: 760, y: 430, s: 1.4 }, harbour: { x: 100, y: 150 }, lantern: { x: 410, y: 150 }, orchard: { x: 100, y: 420 }, meadow: { x: 410, y: 420 } },
     imagine: { voter: { x: 450, y: 530, s: 1.4 } },
     choose: { voter: { x: 450, y: 530, s: 1.4 } },
     winners: { cardEnergy: { x: 450, y: 130, s: 1.3 }, policy3: { x: 180, y: 440, s: 1.4 }, policy4: { x: 450, y: 440, s: 1.4 }, policy6: { x: 720, y: 440, s: 1.4 } },
   },
-  bubbles: { sayClosest: { width: 200, to: 'voter', lines: ['I must vote Labour, which', 'is the closest fit to me'] } },
+  bubbles: { sayClosest: { width: 200, to: 'voter', lines: ['I must vote Orchard, which', 'is the closest fit to me'] } },
 }
 
 export const PORTRAIT = {
@@ -54,9 +54,9 @@ export const PORTRAIT = {
   crowd: { scale: 0.5, people: [[-160, 0], [-126, 12], [-92, -6], [-60, 14], [-28, -4], [4, 12], [38, -6], [70, 12], [102, -6], [134, 12], [164, -4], [-144, 52], [-76, 54], [-12, 54], [54, 54], [118, 54]] },
   at: {
     voter: { x: 195, y: 340, s: 1.4 }, questions: { x: 195, y: 268 }, sayClosest: { x: 240, y: 384 },
-    labour: { x: 50, y: 190 }, conservative: { x: 142, y: 110 }, libDem: { x: 248, y: 110 }, green: { x: 340, y: 190 },
-    markLabourA: { x: 50, y: 180 }, markLabourB: { x: 50, y: 232 }, markConservative: { x: 142, y: 88 }, markLibDem: { x: 248, y: 98 }, markGreen: { x: 340, y: 210 },
-    fitConservative: { x: 144, y: 72 }, fitLibDem: { x: 340, y: 72 }, fitLabour: { x: 144, y: 222 }, fitGreen: { x: 340, y: 222 }, legend: { x: 190, y: 318 },
+    orchard: { x: 50, y: 190 }, harbour: { x: 142, y: 110 }, lantern: { x: 248, y: 110 }, meadow: { x: 340, y: 190 },
+    markOrchardA: { x: 50, y: 180 }, markOrchardB: { x: 50, y: 232 }, markHarbour: { x: 142, y: 88 }, markLantern: { x: 248, y: 98 }, markMeadow: { x: 340, y: 210 },
+    fitHarbour: { x: 144, y: 72 }, fitLantern: { x: 340, y: 72 }, fitOrchard: { x: 144, y: 222 }, fitMeadow: { x: 340, y: 222 }, legend: { x: 190, y: 318 },
     // Two columns, so the links to the chosen four can run up the gap between them.
     energyA: { x: 80, y: 42 }, healthA: { x: 316, y: 42 }, financeA: { x: 80, y: 126 }, environmentB: { x: 316, y: 126 },
     healthB: { x: 80, y: 210 }, environmentA: { x: 316, y: 210 }, energyB: { x: 80, y: 294 }, financeB: { x: 316, y: 294 },
@@ -67,11 +67,11 @@ export const PORTRAIT = {
   },
   steps: {
     intro: { voter: { x: 195, y: 220, s: 2.6 } },
-    fit: { voter: { x: 50, y: 396 }, conservative: { x: 52, y: 72 }, libDem: { x: 250, y: 72 }, labour: { x: 52, y: 222 }, green: { x: 250, y: 222 } },
-    closest: { voter: { x: 50, y: 396 }, conservative: { x: 52, y: 72 }, libDem: { x: 250, y: 72 }, labour: { x: 52, y: 222 }, green: { x: 250, y: 222 } },
+    fit: { voter: { x: 50, y: 396 }, harbour: { x: 52, y: 72 }, lantern: { x: 250, y: 72 }, orchard: { x: 52, y: 222 }, meadow: { x: 250, y: 222 } },
+    closest: { voter: { x: 50, y: 396 }, harbour: { x: 52, y: 72 }, lantern: { x: 250, y: 72 }, orchard: { x: 52, y: 222 }, meadow: { x: 250, y: 222 } },
     imagine: { voter: { x: 198, y: 398 } },
     choose: { voter: { x: 198, y: 398 } },
     winners: { cardEnergy: { x: 195, y: 90, s: 1.2 }, policy3: { x: 70, y: 320, s: 1.4 }, policy4: { x: 195, y: 320, s: 1.4 }, policy6: { x: 320, y: 320, s: 1.4 } },
   },
-  bubbles: { sayClosest: { width: 186, to: 'voter', lines: ['I must vote Labour, which', 'is the closest fit to me'] } },
+  bubbles: { sayClosest: { width: 186, to: 'voter', lines: ['I must vote Orchard, which', 'is the closest fit to me'] } },
 }

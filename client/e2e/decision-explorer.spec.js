@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { overflowing } from './overflowing.js'
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/decision-explorer')
@@ -6,8 +7,6 @@ test.beforeEach(async ({ page }) => {
 })
 
 const holes = page => page.getByRole('list', { name: /leads to/i }).getByRole('button')
-const overflowing = page => page.evaluate(() => [...document.querySelectorAll('.main-container *')]
-  .filter(el => el.getBoundingClientRect().right > innerWidth + 1 || el.getBoundingClientRect().left < -1).map(el => el.className || el.tagName))
 
 // The longest way down: always take the question that leads furthest.
 async function goDown(page, onEach = async () => {}) {
@@ -55,10 +54,10 @@ test('dots on the map do not touch each other', async ({ page }) => {
   expect(touching).toBe(0)
 })
 
-test('the map leads to the governance article', async ({ page }) => {
+test('the map leads to the voting demo', async ({ page }) => {
   await page.getByRole('button', { name: 'Yes', exact: true }).click()
   await page.locator('.main-container').getByRole('link').click()
-  await expect(page).toHaveURL(/future-proofing-governance$/)
+  await expect(page).toHaveURL(/vote-by-policy$/)
 })
 
 test('nothing moves when reduced motion is set', async ({ page }) => {

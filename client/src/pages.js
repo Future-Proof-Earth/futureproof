@@ -20,9 +20,29 @@ export const PAGES = [
     description: 'How can we as a population effectively address matters of public concern that impact society, the economy, and the environment on local and global scales?',
   },
   {
+    path: '/composition-over-inheritance',
+    title: 'Composition over inheritance | Futureproof',
+    description: "What if you could choose policies one by one, instead of taking a party's whole bundle?",
+  },
+  {
+    path: '/continuous-integration-and-delivery',
+    title: 'Continuous integration and delivery | Futureproof',
+    description: 'Software stopped waiting a year for the next release. What if governments made small changes often, and tested each one?',
+  },
+  {
+    path: '/data-driven-decisions',
+    title: 'Data driven decisions | Futureproof',
+    description: 'What if policy ideas were tested against real evidence, with the results shown to everyone, before we voted on them?',
+  },
+  {
     path: '/vision',
     title: 'Our vision of the future | Futureproof',
     description: 'We envision a society where everyone thrives through better organisation, mutual support, and the ethical use of technology.',
+  },
+  {
+    path: '/tools',
+    title: 'Tools | Futureproof',
+    description: 'Small interactive tools for spotting bias, seeing how much sits behind a decision, and trying a different way to vote.',
   },
   {
     path: '/narrative-shift',
@@ -33,6 +53,11 @@ export const PAGES = [
     path: '/decision-explorer',
     title: 'Decision Explorer | Futureproof',
     description: 'Navigate the complexity behind major policy decisions. Uncover the interconnected factors that shape our choices.',
+  },
+  {
+    path: '/vote-by-policy',
+    title: 'Vote by Policy | Futureproof',
+    description: 'Vote on the policies you care about in an invented country, leave the rest, and compare the result with choosing a party.',
   },
   {
     path: '/privacy',

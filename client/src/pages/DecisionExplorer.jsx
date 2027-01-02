@@ -55,7 +55,7 @@ function DecisionExplorer() {
             Nobody can go down every one of these, on every issue. So how do we make good decisions anyway?
           </p>
           <div className="map-actions">
-            <Link className="vote-button" to="/future-proofing-governance">Read one idea</Link>
+            <Link className="vote-button" to="/vote-by-policy">Try one idea</Link>
             <button type="button" className="question-back" onClick={() => setVote(null)}>Back to the questions</button>
           </div>
         </section>

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { overflowing } from './overflowing.js'
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/narrative-shift')
@@ -47,9 +48,7 @@ test('nothing overflows sideways at any position', async ({ page }) => {
     await page.getByRole('combobox').selectOption(await option.getAttribute('value'))
     for (let position = -5; position <= 5; position++) {
       await page.getByRole('slider').fill(String(position))
-      const wide = await page.evaluate(() => [...document.querySelectorAll('.main-container *')]
-        .filter(el => el.getBoundingClientRect().right > innerWidth + 1 || el.getBoundingClientRect().left < -1).map(el => el.className || el.tagName))
-      expect(wide).toEqual([])
+      expect(await overflowing(page)).toEqual([])
     }
   }
 })

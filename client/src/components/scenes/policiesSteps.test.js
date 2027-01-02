@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { describeSteps } from '../../test/describeSteps'
 import { ELEMENTS, LINKS, policiesSteps } from './policiesSteps'
 
-const PARTIES = ['conservative', 'libDem', 'labour', 'green']
-const PIES = ['fitConservative', 'fitLibDem', 'fitLabour', 'fitGreen', 'legend']
-const MARKS = ['markConservative', 'markLibDem', 'markLabourA', 'markLabourB', 'markGreen']
+const PARTIES = ['harbour', 'lantern', 'orchard', 'meadow']
+const PIES = ['fitHarbour', 'fitLantern', 'fitOrchard', 'fitMeadow', 'legend']
+const MARKS = ['markHarbour', 'markLantern', 'markOrchardA', 'markOrchardB', 'markMeadow']
 const EXPERTS = ['energyA', 'energyB', 'financeA', 'financeB', 'healthA', 'healthB', 'environmentA', 'environmentB']
 const CARDS = ['cardEnergy', 'cardEnvironment', 'cardHealth', 'cardFinance']
 const POLICIES = [1, 2, 3, 4, 5, 6].map(n => `policy${n}`)
