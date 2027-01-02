@@ -36,7 +36,7 @@ function Composition() {
               Well, we would want a voice on the things we care about, and we would want to defer to people who know more about the things we don&apos;t (or think we don&apos;t).
               If people care about the policies they vote on, it is likely they have &quot;done their research&quot;, whatever that research may be, and are better informed to vote.{' '}
               <Link to="/narrative-shift">Narrative Shift</Link> and <Link to="/decision-explorer">Decision Explorer</Link> show what that research is up against.</p>
-          <p>If we skipped a vote on something we thought we didn&apos;t care about, and the result affected us badly, we would definitely vote on it the next time.
+          <p>If we skipped a vote on something we thought we didn&apos;t care about, and the result affected us badly, we would likely vote on it the next time.
               Everything is related: climate affects mining, mining affects taxes, and so on. So before long you would be voting on all the things you care about.
               And if everyone votes the way they believe is correct, it is likely to slowly pull the policies you&apos;re not voting on towards your ethos as well.</p>
         </ContentSection>
