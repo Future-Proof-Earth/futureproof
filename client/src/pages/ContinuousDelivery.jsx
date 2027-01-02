@@ -29,7 +29,9 @@ function ContinuousDelivery() {
               The electorate must then wait until the next election cycle to address these issues and vote for further changes.</p>
           <p>In modern software development, the rapid and agile delivery of updates is facilitated by a process known as Continuous Integration (CI). 
               CI involves the ongoing integration of updates into the software and complete testing when any update is made.
-              This is enabled by advancements in technology. This raises the question: what if we applied the principles of Continuous Integration to politics? 
+              Its partner, Continuous Delivery (CD), releases each change in small steps, as soon as it is ready and approved. Together they are known as CI/CD.
+              This is enabled by advancements in technology. This raises the question: what if we applied the principles of CI/CD to politics? 
+              Integration would mean checking a new policy against everything already in place, and delivery would mean bringing it in a step at a time, once people have voted for it.
               How would continuous, incremental updates to governance look in practice? Could an adaptive system like this defend against long-term goal disruption 
               (such as during administration changes), while also reacting better to unexpected external events such as wars or pandemics?</p>
         </ContentSection>

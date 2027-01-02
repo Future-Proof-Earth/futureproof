@@ -15,7 +15,7 @@ function FutureProofingGovernance() {
           <p>While education may not solve many immediate problems, I would argue that education is the most crucial factor to lasting positive change in society, ultimately addressing issues like these at their source over the long term. 
               Education empowers an individual to make rational, logical and moral decisions, and on the whole progresses research and exploration into solutions. Fear of the unknown often fuels negative traits such as racism, sexism, and xenophobia. 
               Ignorance leads to harmful decisions, while education fosters holistic improvement. 
-              Given a full understanding of a situation, and of how it affects them from their specific context, anyone would be able to reach the most justifiable position, though two fully informed people could still disagree.</p>
+              Given a full understanding of a situation, and of how it affects them from their specific context, anyone would be able to reach the most justifiable position.</p>
           <p>However, real change occurs when the populace drives it. Government is at the heart of enacting change, and the will of the people. 
               At the moment, we have a system of governance that stifles change, and in some ways acts against it. 
               What’s the use of an educated population if it cannot implement its enlightened decisions on local, national, and global scales?</p>

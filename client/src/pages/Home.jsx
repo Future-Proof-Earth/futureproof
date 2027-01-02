@@ -8,7 +8,7 @@ import '../styles/home.css'
 const PROBLEMS = [
   ['We vote for a whole bundle of policies, whether we agree with all of them or not.', 'Composition over inheritance', '/composition-over-inheritance'],
   ['We wait years to change our minds.', 'Continuous integration and delivery', '/continuous-integration-and-delivery'],
-  ['We decide on rhetoric, when we could decide on evidence.', 'Data driven decisions', '/data-driven-decisions'],
+  ['We typically decide on rhetoric, when we should decide on evidence.', 'Data driven decisions', '/data-driven-decisions'],
 ]
 
 function Home() {
